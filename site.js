@@ -128,8 +128,15 @@ sync();
     var rect = el.getBoundingClientRect();
     
     var match = el.className.match(/\bg\d+\b/);
-    if (!match) match = el.querySelector('[class*="g"]').className.match(/\bg\d+\b/);
+    if (!match && el.querySelector('[class*="g"]')) match = el.querySelector('[class*="g"]').className.match(/\bg\d+\b/);
     clone.className = 'lightbox-clone ' + (match ? match[0] : '');
+
+    var img = el.querySelector('img');
+    if (img) {
+      clone.innerHTML = '<img src="' + img.src + '" style="width:100%; height:100%; object-fit:cover; border-radius:inherit; display:block;">';
+    } else {
+      clone.innerHTML = '';
+    }
 
     var targetW = window.innerWidth * 0.8;
     var targetH = window.innerHeight * 0.8;
@@ -184,7 +191,10 @@ sync();
     clone.style.borderRadius = getComputedStyle(el).borderRadius || '12px';
     
     setTimeout(function() {
-      if (!overlay.classList.contains('show')) clone.className = 'lightbox-clone';
+      if (!overlay.classList.contains('show')) {
+        clone.className = 'lightbox-clone';
+        clone.innerHTML = '';
+      }
     }, 400);
   }
 
@@ -218,18 +228,37 @@ var art = wrap.querySelector('.preview-art');
 var title = wrap.querySelector('.ct-t');
 var sub = wrap.querySelector('.ct-s');
 if (!panel || !art) return;
-wrap.querySelectorAll('.row[data-preview-art]').forEach(function (row) {
-        row.addEventListener('mouseenter', function () {
-          art.className = 'preview-art ' + row.dataset.previewArt;
-          if (title) title.textContent = row.dataset.previewTitle || '';
-          if (sub) sub.textContent = row.dataset.previewSub || '';
-          
-          var y = row.getBoundingClientRect().top - wrap.getBoundingClientRect().top + row.offsetHeight / 2;
-          panel.style.setProperty('--y', y);
-          panel.classList.add('show');
-        });
-      });
-wrap.addEventListener('mouseleave', function () { panel.classList.remove('show'); });
+
+function updatePreview(row) {
+  if (row.dataset.previewImage) {
+    art.innerHTML = '<img src="' + row.dataset.previewImage + '" alt="' + (row.dataset.previewTitle || '') + '" class="preview-img">';
+    art.className = 'preview-art has-img' + (row.dataset.previewArt ? ' ' + row.dataset.previewArt : '');
+  } else if (row.dataset.previewArt) {
+    art.innerHTML = '';
+    art.className = 'preview-art ' + row.dataset.previewArt;
+  }
+  if (title) title.textContent = row.dataset.previewTitle || '';
+  if (sub) sub.innerHTML = row.dataset.previewSub || '';
+  
+  var y = row.getBoundingClientRect().top - wrap.getBoundingClientRect().top + row.offsetHeight / 2;
+  panel.style.setProperty('--y', y);
+  panel.classList.add('show');
+}
+
+var rows = wrap.querySelectorAll('.row[data-preview-image], .row[data-preview-art]');
+rows.forEach(function (row) {
+  row.addEventListener('mouseenter', function () {
+    updatePreview(row);
+  });
+});
+
+if (rows.length > 0) {
+  updatePreview(rows[0]);
+}
+
+wrap.addEventListener('mouseleave', function () {
+  // Keep active preview rather than flickering to empty whitespace
+});
 });
 })();
 
