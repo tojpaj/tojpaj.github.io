@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg">
+<title>AutoScientist Challenge - Japjot Singh</title>
+<meta name="description" content="AutoScientist Challenge 2026. Part 1: 16-class legal-aid intake classifier with DistilBERT (+11.2% macro-F1 over TF-IDF), FAISS RAG over 1,059 statutes, multilingual LoRA adapters. Part 2: Live benchmark proving 66M DistilBERT outperforms 70B Llama-3.3 across accuracy, F1, latency, and cost. LoRA fine-tuned vision-language model for trilingual ChartQA.">
+<script>document.documentElement.setAttribute('data-theme', localStorage.getItem('theme')==='dark' ? 'dark' : 'light');</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="project-page">
+
+<header class="project-header">
+<div class="bar">
+<a href="index.html" class="back-link">
+  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+  All projects
+</a>
+<nav>
+<a href="index.html" class="on">Work</a>
+<a href="writing.html">Writing</a>
+<a href="cv.html">CV</a>
+<a href="about.html">About</a>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false">
+<svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+<svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</button>
+</nav>
+</div>
+</header>
+
+<main class="page">
+<div class="project-hero">
+  <div class="project-meta">AutoScientist Challenge &middot; Open-Source ML &middot; 2026</div>
+  <h1 class="project-title">AutoScientist Challenge</h1>
+</div>
+
+<div class="project-hero-media g2">
+  <img src="images/legal-pipeline.png" alt="Legal-Aid Intake Routing and Statutory Retrieval Pipeline Architecture">
+</div>
+
+<section class="project-content">
+  <div class="project-body">
+    <div class="project-tldr">
+      <span class="tldr-label">tl;dr:</span> Dual-part competitive research study for the AutoScientist Challenge 2026. Part 1 engineered a 16-class DistilBERT legal-aid intake classifier improving macro-F1 by 11.2% over a TF-IDF baseline (60.0% vs 53.9%), integrated FAISS RAG over 1,059 statutes, and documented an unvarnished negative result on zero-shot MuRIL cross-lingual transfer. Part 2 executed a live benchmark proving that the self-hosted 66M DistilBERT decisively outperformed Llama-3.3-70B-Instruct-Turbo across accuracy (74.2% vs 70.0%), macro-F1 (0.600 vs 0.391), latency (57ms vs 1,083ms), and cost ($0.00 vs $0.46/1k). Additionally performed LoRA fine-tuning of a vision-language model for native Hindi, Punjabi, and English chart interpretation.
+    </div>
+
+    <div class="project-stats">
+      <div class="stat-box">
+        <div class="stat-label">Project Type</div>
+        <div class="stat-val">Self-Initiated &middot; Open Source ML</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Models</div>
+        <div class="stat-val">DistilBERT (66M) vs Llama-3.3 (70B)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Performance</div>
+        <div class="stat-val">+11.2% Macro-F1 &middot; 18.9&times; Speedup</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Knowledge Store</div>
+        <div class="stat-val">FAISS Index &middot; 1,059 Statutes &middot; 3 Languages</div>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <h2>Part 1 &mdash; Legal-Aid Intake Routing</h2>
+      <p>
+        Legal-aid clinics and community advisory bureaus are inundated by high volumes of emotionally fraught, unstructured inquiries from vulnerable citizens. Routing these requests to the appropriate pro-bono specialist (housing eviction, wage theft, immigration, domestic violence) is currently a manual, bottlenecked triage step.
+      </p>
+      <p>
+        I engineered a pipeline to automatically parse raw, conversational user inquiries and predict the governing legal category with high confidence, while retrieving relevant statutory clauses to assist paralegals during intake.
+      </p>
+    </div>
+
+    <div class="project-section">
+      <h2>16-Class Classification Stack</h2>
+      <ul>
+        <li><strong>Baseline:</strong> TF-IDF n-gram vectorizer + Calibrated LinearSVC achieving macro-F1 of <strong>53.9%</strong> on imbalanced real-world query distributions.</li>
+        <li><strong>DistilBERT Fine-Tuning:</strong> 66M-parameter encoder with cosine LR scheduling and focal cross-entropy loss. Macro-F1 of <strong>60.0% (+11.2% absolute)</strong>, top-1 accuracy 74.2%.</li>
+        <li><strong>Edge Deployment:</strong> ONNX Runtime quantization achieving <strong>sub-60ms</strong> inference on commodity CPU.</li>
+      </ul>
+    </div>
+
+    <div class="project-section">
+      <h2>Retrieval-Augmented Grounding (FAISS RAG)</h2>
+      <ul>
+        <li>Dense embedding database across <strong>1,059 statute sections</strong>, procedural codes, and jurisdictional guidelines.</li>
+        <li><strong>FAISS inner-product index</strong> surfacing top-3 legal citations alongside confidence distributions for caseworker verification.</li>
+      </ul>
+    </div>
+
+    <div class="project-section">
+      <h2>Documented Negative Result &amp; Cross-Lingual Probe</h2>
+      <ul>
+        <li>Evaluated Google's <strong>MuRIL</strong> for zero-shot cross-lingual transfer from English to Hindi and Punjabi inquiries.</li>
+        <li>Marked performance collapse on informal vernacular legal phrasing, demonstrating that specialized legal semantics cannot transfer zero-shot across linguistic families.</li>
+        <li>Finding preserved in public documentation rather than suppressed.</li>
+      </ul>
+    </div>
+
+    <div class="project-section">
+      <h2>Part 2 &mdash; The 4-Dimension Operational Benchmark</h2>
+      <p>
+        The prevailing industry consensus assumes massive hosted LLMs (70B+ parameters) universally surpass small domain-tuned models. On a standardized 60-row holdout test suite, the self-hosted DistilBERT decisively won:
+      </p>
+      <ul>
+        <li><strong>Accuracy:</strong> 74.2% vs 70.0% for Llama-3.3-70B.</li>
+        <li><strong>Macro-F1:</strong> 0.600 vs 0.391 (70B suffered severe recall degradation on low-frequency classes).</li>
+        <li><strong>Latency:</strong> 57ms local vs 1,083ms hosted API (18.9&times; speedup).</li>
+        <li><strong>Cost:</strong> $0.00 marginal vs $0.46/1,000 queries on cloud API.</li>
+      </ul>
+    </div>
+
+    <div class="project-gallery">
+      <div class="project-figure">
+        <img src="images/chartqa-full.png" alt="Full dashboard showing benchmark metrics and native language chart interpretation">
+        <figcaption><strong>Interactive Dashboard:</strong> Live HuggingFace Space showing metric cards and dual-language practitioner recommendations.</figcaption>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <h2>Part 2B &mdash; Multilingual Vision-Language Reasoning</h2>
+      <p>
+        Using LoRA/PEFT, fine-tuned <strong>google/gemma-3-4b-it-VLM</strong> for chart question answering directly in Hindi, Punjabi, and English:
+      </p>
+      <ul>
+        <li><strong>Multilingual Dataset:</strong> 1,260 curated examples (420 per language) paired with 100 domain-specific charts.</li>
+        <li><strong>True Native Adaptation:</strong> Fine-tuned directly on vernacular syntactic tokens rather than bolting on post-hoc translation.</li>
+        <li><strong>Transparent Reporting:</strong> Win rate of <strong>0.56</strong> against a 0.60 target. Full error breakdown published: tokenization fragmentation on Devanagari/Gurmukhi numerals degraded axis extraction while preserving semantic trend reasoning.</li>
+      </ul>
+    </div>
+
+    <div class="project-actions">
+      <a class="visit" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/spaces/tojpaj/part2-dataviz-chart-interpretation">
+        Launch HuggingFace Space <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a class="visit secondary" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/tojpaj/legal-aid-routing-model">
+        HuggingFace Model Weights <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a class="visit secondary" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/datasets/tojpaj/legal-aid-intake-routing">
+        HuggingFace Dataset <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a class="visit secondary" target="_blank" rel="noopener noreferrer" href="https://www.kaggle.com/datasets/jjtojpaj/legal-aid-intake-routing">
+        Kaggle Dataset <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="site.js" defer></script>
+</body>
+</html>

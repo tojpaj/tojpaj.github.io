@@ -114,10 +114,10 @@ sync();
   overlay.appendChild(btnNext);
   overlay.appendChild(cap);
 
-  var items = Array.from(document.querySelectorAll('.roll-item, .ws-sub, .ws-item:not(:nth-child(2)), .preview-panel'));
-  // Filter only items that have gradient classes to zoom into
+  var items = Array.from(document.querySelectorAll('.roll-item, .ws-sub, .ws-item, .preview-panel'));
+  // Filter only items that have gradient classes or contain real images to zoom into
   items = items.filter(function(i) {
-    return i.className.match(/\bg\d+\b/) || (i.querySelector('[class*="g"]') && i.querySelector('[class*="g"]').className.match(/\bg\d+\b/));
+    return i.className.match(/\bg\d+\b/) || (i.querySelector('[class*="g"]') && i.querySelector('[class*="g"]').className.match(/\bg\d+\b/)) || i.querySelector('img');
   });
 
   var activeIndex = -1;
@@ -133,7 +133,10 @@ sync();
 
     var img = el.querySelector('img');
     if (img) {
-      clone.innerHTML = '<img src="' + img.src + '" style="width:100%; height:100%; object-fit:cover; border-radius:inherit; display:block;">';
+      var fit = img.style.objectFit || 'cover';
+      var bg = img.style.background || '';
+      var pad = img.style.padding || '';
+      clone.innerHTML = '<img src="' + img.src + '" style="width:100%; height:100%; object-fit:' + fit + '; background:' + bg + '; padding:' + pad + '; border-radius:inherit; display:block;">';
     } else {
       clone.innerHTML = '';
     }
@@ -149,6 +152,9 @@ sync();
     if (group) {
       var rollCap = group.querySelector('.roll-cap');
       if (rollCap) capText = rollCap.textContent;
+    } else if (el.closest('.ws-item') || el.classList.contains('ws-item')) {
+      var wsImg = el.querySelector('img');
+      if (wsImg && wsImg.alt) capText = wsImg.alt;
     } else {
       var previewCap = el.closest('.preview-panel');
       if (previewCap) {
