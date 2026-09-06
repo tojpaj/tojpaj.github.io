@@ -1,4 +1,4 @@
-# jjenac.github.io
+# tojpaj.github.io
 
 Personal site. Static HTML plus one stylesheet. No build step, no dependencies, no external
 requests. Deploys to GitHub Pages as-is.
@@ -25,19 +25,19 @@ cd ~/jjenac.github.io
 git init -b main
 git add .
 git commit -m "Initial site"
-git remote add origin git@github.com:JJENAC/jjenac.github.io.git
+git remote add origin git@github.com:tojpaj/tojpaj.github.io.git
 git push -u origin main
 ```
 
 Then: repo Settings -> Pages -> Source: *Deploy from a branch* -> `main` / `/ (root)`.
-Live at https://jjenac.github.io within a minute or two.
+Live at https://tojpaj.github.io within a minute or two.
 
-The repo must be **named exactly `jjenac.github.io`** and be **public** for a free account.
+The repo must be **named exactly `tojpaj.github.io`** and be **public** for a free account.
 
 ## Custom domain
 
 Add a `CNAME` file containing the bare domain (e.g. `japjotsingh.com`), point a DNS
-`ALIAS`/`ANAME` at `jjenac.github.io`, then tick *Enforce HTTPS* in Settings -> Pages.
+`ALIAS`/`ANAME` at `tojpaj.github.io`, then tick *Enforce HTTPS* in Settings -> Pages.
 
 ## Adding images to the cards
 
