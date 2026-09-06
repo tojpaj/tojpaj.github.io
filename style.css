@@ -457,7 +457,10 @@ matching the visual weight of the original site. */
   display:flex; gap:8px; overflow-x:auto; scroll-snap-type:x mandatory;
   margin:0 calc(var(--inset) * -1) 18px calc(var(--inset) * -1);
   padding:0 40px; scroll-padding-left:40px;
+  scrollbar-width:none; -ms-overflow-style:none;
+  cursor:grab; user-select:none; -webkit-user-select:none;
 }
+.roll.dragging{cursor:grabbing; scroll-snap-type:none}
 @media (max-width:640px){
   .roll { padding: 0 24px; scroll-padding-left: 24px; }
 }

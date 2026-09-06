@@ -89,6 +89,42 @@ rail.scrollBy({ left: e.deltaY, behavior: 'auto' });
 sync();
 })();
 
+/* Drag-to-scroll for camera roll strip */
+(function () {
+  document.querySelectorAll('.roll').forEach(function (roll) {
+    var startX, scrollStart, dragged;
+
+    roll.addEventListener('pointerdown', function (e) {
+      if (e.button !== 0) return;            // left-click only
+      dragged = false;
+      startX = e.clientX;
+      scrollStart = roll.scrollLeft;
+      roll.classList.add('dragging');
+      roll.setPointerCapture(e.pointerId);
+    });
+
+    roll.addEventListener('pointermove', function (e) {
+      if (!roll.classList.contains('dragging')) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 4) dragged = true;  // threshold before counting as drag
+      roll.scrollLeft = scrollStart - dx;
+    });
+
+    roll.addEventListener('pointerup', function (e) {
+      roll.classList.remove('dragging');
+    });
+
+    roll.addEventListener('pointercancel', function () {
+      roll.classList.remove('dragging');
+    });
+
+    // Suppress click on child links / lightbox triggers after a drag
+    roll.addEventListener('click', function (e) {
+      if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; }
+    }, true);
+  });
+})();
+
 /* Lightbox overlay with FLIP animation for zooming into images */
 (function() {
   var overlay = document.createElement('div');
