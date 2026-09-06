@@ -28,7 +28,7 @@ var tx = -100, ty = -100, cx = -100, cy = -100, shown = false;
 addEventListener('mousemove', function (e) {
 tx = e.clientX; ty = e.clientY;
 if (!shown) { cx = tx; cy = ty; shown = true; dot.style.opacity = '1'; }
-var hot = e.target && e.target.closest && e.target.closest('a, button');
+var hot = e.target && e.target.closest && e.target.closest('a, button, .name, .name-popover-media');
 var card = e.target && e.target.closest && e.target.closest('.card');
 
 if (card) {
@@ -312,3 +312,84 @@ document.addEventListener('keydown', function (e) {
 if (e.key === 'Escape' && current) close();
 });
 })();
+
+/* Name hover easter egg: Fouga Magister inverted flight */
+(function () {
+  var nameEls = document.querySelectorAll('.name');
+  if (!nameEls.length) return;
+
+  nameEls.forEach(function (nameEl) {
+    var popover = document.createElement('div');
+    popover.className = 'name-popover';
+    popover.setAttribute('role', 'tooltip');
+    popover.innerHTML =
+      '<div class="name-popover-media" title="Click to roll">' +
+        '<img src="images/fouga-magister.jpg" alt="Japjot Singh in Fouga CM.170 Magister (inverted flight)" class="fouga-img">' +
+        '<div class="name-popover-badge">' +
+          '<svg viewBox="0 0 24 24"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"/></svg>' +
+          '<span class="badge-txt">180° Inverted</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="name-popover-cap">' +
+        '<div class="name-popover-title">Fouga CM.170 Magister</div>' +
+        '<div class="name-popover-sub">Aerobatics &middot; Inverted flight (vol dos)</div>' +
+      '</div>';
+
+    nameEl.appendChild(popover);
+
+    var media = popover.querySelector('.name-popover-media');
+    var badgeTxt = popover.querySelector('.badge-txt');
+    var hideTimeout = null;
+
+    function show() {
+      if (hideTimeout) {
+        clearTimeout(hideTimeout);
+        hideTimeout = null;
+      }
+      popover.classList.add('show');
+    }
+
+    function scheduleHide() {
+      if (hideTimeout) clearTimeout(hideTimeout);
+      hideTimeout = setTimeout(function () {
+        popover.classList.remove('show');
+      }, 220);
+    }
+
+    nameEl.addEventListener('mouseenter', show);
+    nameEl.addEventListener('mouseleave', scheduleHide);
+
+    // Aerobatic barrel roll toggle on click
+    if (media) {
+      media.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var isUpright = media.classList.toggle('upright');
+        if (badgeTxt) {
+          badgeTxt.textContent = isUpright ? 'Level (0°) &middot; Roll' : '180° Inverted &middot; Roll';
+        }
+      });
+    }
+
+    // Touch device support (tap name to toggle)
+    nameEl.addEventListener('click', function (e) {
+      if (window.matchMedia('(pointer: coarse)').matches) {
+        if (!popover.classList.contains('show')) {
+          e.preventDefault();
+          show();
+        } else if (!e.target.closest('.name-popover')) {
+          popover.classList.remove('show');
+        }
+      }
+    });
+  });
+
+  // Tap outside to close on mobile
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('.name')) {
+      document.querySelectorAll('.name-popover.show').forEach(function (p) {
+        p.classList.remove('show');
+      });
+    }
+  });
+})();
+
