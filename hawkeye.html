@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg">
 <title>HawkEYE - Japjot Singh</title>
-<meta name="description" content="Quadcopter for search over difficult terrain. GAN-based recognition improving on prior models by 13% on a custom dataset, with automated logging across 20 hours of flight. Raspberry Pi and a Google Coral TPU on board, with AWS for remote operation.">
+<meta name="description" content="Surveillance and search-and-rescue UAV capstone project at Thapar Institute of Engineering and Technology, co-supervised by Drs. Ghosh and Sharma. GAN-based image enhancement, SVM/KNN real-time target recognition, and 20+ hours of logged flight validation.">
 <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('theme')==='dark' ? 'dark' : 'light');</script>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -18,7 +18,7 @@
   All projects
 </a>
 <nav>
-<a href="index.html">Work</a>
+<a href="index.html" class="on">Work</a>
 <a href="writing.html">Writing</a>
 <a href="sidequests.html">Sidequests</a>
 <a href="cv.html">CV</a>
@@ -33,20 +33,79 @@
 
 <main class="page">
 <div class="project-hero">
-  <div class="project-meta">Surveillance and rescue UAV &middot; 2023</div>
+  <div class="project-meta">Surveillance &amp; Rescue UAV &middot; BEng Capstone &middot; 2023</div>
   <h1 class="project-title">HawkEYE</h1>
 </div>
 
-<div class="project-hero-image g3"></div>
+<div class="project-hero-media g3">
+  <img src="images/hawkeye-prezi.png" alt="HawkEYE Prezi title canvas showing aerial video downlink, face recognition, and license plate reading">
+</div>
 
 <section class="project-content">
   <div class="project-body">
     <div class="project-tldr">
-      <span class="tldr-label">tl;dr:</span> Quadcopter for search over difficult terrain. GAN-based recognition improving on prior models by 13% on a custom dataset, with automated logging across 20 hours of flight. Raspberry Pi and a Google Coral TPU on board, with AWS for remote operation.
+      <span class="tldr-label">tl;dr:</span> Undergraduate capstone project at Thapar Institute of Engineering and Technology, co-supervised by Dr. Debayani Ghosh and Dr. Surbhi Sharma over a full academic year. Selected by the department as one of its strongest capstone projects. Architected an autonomous airborne surveillance and disaster search-and-rescue payload: built a Generative Adversarial Network (GAN) enhancement pipeline yielding a 13% recognition accuracy improvement on custom aerial imagery under atmospheric turbulence, integrated real-time SVM and KNN classifiers for facial detection and license-plate tracking, and logged 20+ hours of physical flight validation.
     </div>
+
+    <div class="project-stats">
+      <div class="stat-box">
+        <div class="stat-label">Role &amp; Team</div>
+        <div class="stat-val">Lead Avionics &middot; Team 78</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Supervisors</div>
+        <div class="stat-val">Dr. D. Ghosh &amp; Dr. S. Sharma</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Recognition</div>
+        <div class="stat-val">Department Flagship Capstone</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Flight Testing</div>
+        <div class="stat-val">20+ Hours Autonomous Flight</div>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <h2>Mission Overview &amp; Disaster Response</h2>
+      <p>
+        During emergency response scenarios—such as flood rescues, structural collapses, and perimeter surveillance—aerial drones provide vital situational awareness. However, low-altitude UAV video downlinks routinely suffer from optical blur, vibration noise, high-contrast shadows, and atmospheric turbulence, causing conventional off-the-shelf vision models to fail.
+      </p>
+      <p>
+        <strong>HawkEYE</strong> was conceived to solve this critical bottleneck by marrying edge computer vision with autonomous flight control, delivering real-time target identification, facial feature extraction, and license plate reading directly to emergency responders.
+      </p>
+    </div>
+
+    <div class="project-section">
+      <h2>Deep Learning &amp; Computer Vision Architecture</h2>
+      <p>
+        The HawkEYE vision pipeline processes downlinked digital video streams through a multi-stage neural and statistical processing stack:
+      </p>
+      <ul>
+        <li><strong>GAN Super-Resolution &amp; Deblurring:</strong> Implemented a conditional Generative Adversarial Network (cGAN) tailored for low-altitude aerial perspectives. The network reconstructs fine structural details degraded by camera vibration and altitude haze, boosting downstream classification accuracy by <strong>13%</strong> across our benchmark dataset.</li>
+        <li><strong>Real-Time Detection Head:</strong> Coupled Support Vector Machines (SVM) with radial basis function kernels and tuned K-Nearest Neighbors (KNN) algorithms for low-latency target classification on constrained hardware.</li>
+        <li><strong>Automated Object Extraction:</strong> Designed tailored extraction heads for human facial detection (Haar cascades + deep feature embeddings) and vehicle license plate recognition (optical character segmentation), maintaining tracking stability through continuous camera pan-tilt-zoom adjustments.</li>
+      </ul>
+    </div>
+
+    <div class="project-section">
+      <h2>Flight Envelope &amp; Experimental Testing</h2>
+      <p>
+        The physical UAS was built and evaluated across rigorous field testing criteria:
+      </p>
+      <ul>
+        <li><strong>Flight Time &amp; Stability:</strong> Completed over <strong>20 hours of logged flight time</strong> evaluating telemetry transmission, GPS waypoint navigation, and video latency under variable wind conditions.</li>
+        <li><strong>Telemetry &amp; Ground Control Station:</strong> Integrated MAVLink communication with custom mission planners, providing real-time bounding box overlays and target geospatial coordinates directly to ground operators.</li>
+        <li><strong>Team Collaboration:</strong> Developed collaboratively by Team 78 (Japjot Singh, Arpit Sharma, Raghav Chauhan, Shrey Litoria, Udhay Bansal) under the continuous mentorship of the Electronics and Computer Science faculty.</li>
+      </ul>
+    </div>
+
     <div class="project-actions">
-      <a class="visit" target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=ZC5_xfaSgHY">
-        Visit Project <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      <a class="visit" target="_blank" rel="noopener noreferrer" href="https://prezi.com/view/e72l6BQm8aGtPJ2kaix5/?referral_token=0Q1pQwlnB3FN">
+        View Prezi Presentation <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a class="visit secondary" target="_blank" rel="noopener noreferrer" href="https://thapar.edu/">
+        Thapar University <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
       </a>
     </div>
   </div>

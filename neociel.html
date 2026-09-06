@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg">
 <title>NEOCIEL - Japjot Singh</title>
-<meta name="description" content="AI-based predictive aircraft maintenance concept. Contributed the concept of operations and the data and AI architecture. Runner-up, awarded at ICAO headquarters in Montreal by Salvatore Sciacchitano (President, ICAO Council), Juan Carlos Salazar (Secretary-General, ICAO) and Vipin Kumar (Chairman, Airports Authority of India).">
+<meta name="description" content="International Runner-Up at the ICAO Innovation Competition in Montreal. AI-driven predictive aircraft maintenance architecture transforming scheduled A/B/C/D checks into continuous health monitoring under EASA Part-145/Part-M airworthiness compliance.">
 <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('theme')==='dark' ? 'dark' : 'light');</script>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -18,7 +18,7 @@
   All projects
 </a>
 <nav>
-<a href="index.html">Work</a>
+<a href="index.html" class="on">Work</a>
 <a href="writing.html">Writing</a>
 <a href="sidequests.html">Sidequests</a>
 <a href="cv.html">CV</a>
@@ -33,20 +33,91 @@
 
 <main class="page">
 <div class="project-hero">
-  <div class="project-meta">ICAO Innovation Challenge &middot; 2025</div>
+  <div class="project-meta">ICAO Innovation Competition &middot; Montreal, Canada &middot; 2024&ndash;2025</div>
   <h1 class="project-title">NEOCIEL</h1>
 </div>
 
-<div class="project-hero-image g5"></div>
+<div class="project-hero-media g5">
+  <img src="images/neociel-prezi.png" alt="NEOCIEL Prezi presentation title canvas showing aircraft wing inspection and AI concept nodes">
+</div>
 
 <section class="project-content">
   <div class="project-body">
     <div class="project-tldr">
-      <span class="tldr-label">tl;dr:</span> AI-based predictive aircraft maintenance concept. Contributed the concept of operations and the data and AI architecture. Runner-up, awarded at ICAO headquarters in Montreal by Salvatore Sciacchitano (President, ICAO Council), Juan Carlos Salazar (Secretary-General, ICAO) and Vipin Kumar (Chairman, Airports Authority of India).
+      <span class="tldr-label">tl;dr:</span> International Runner-Up / Finalist at the International Civil Aviation Organization (ICAO) Innovation Competition in Montreal. Conceived an AI-driven predictive aircraft maintenance architecture that transitions scheduled A/B/C/D maintenance checks into real-time condition monitoring, coupling ACARS/FOQA data streaming with autoencoder anomaly detection and LSTM-based Remaining Useful Life (RUL) estimation under EASA Part-145 and Part-M airworthiness compliance.
     </div>
+
+    <div class="project-stats">
+      <div class="stat-box">
+        <div class="stat-label">Distinction</div>
+        <div class="stat-val">International Runner-Up &amp; Finalist</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Venue</div>
+        <div class="stat-val">ICAO Headquarters, Montreal</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Core Discipline</div>
+        <div class="stat-val">Predictive Maintenance &amp; Airworthiness</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Tech Stack</div>
+        <div class="stat-val">Autoencoders, LSTMs, FOQA/ACARS, EASA Part-145</div>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <h2>Problem &amp; Motivation</h2>
+      <p>
+        Commercial aviation maintenance is fundamentally scheduled around rigid flight-hour and flight-cycle intervals (A, B, C, and D checks). This calendar-based paradigm induces substantial inefficiencies: components are frequently replaced while retaining significant fatigue life, while unforeseen component degradations between intervals cause costly <strong>Aircraft on Ground (AOG)</strong> unscheduled groundings and operational disruptions.
+      </p>
+      <p>
+        <strong>Project NEOCIEL</strong> was founded on the operational principle: <em>"Right Data | Right Fix | Every Time."</em> Our mission was to architect a continuous health-monitoring loop linking commercial airlines, Maintenance, Repair, and Overhaul (MRO) centers, and original equipment manufacturers (Airbus and Boeing) into an interoperable data substrate.
+      </p>
+    </div>
+
+    <div class="project-section">
+      <h2>AI Data Architecture &amp; Predictive ConOps</h2>
+      <p>
+        The NEOCIEL architecture ingests high-density flight operations and avionics telemetry through a secure multi-stage pipeline:
+      </p>
+      <ul>
+        <li><strong>Data Ingestion:</strong> In-flight ACARS alerts coupled with post-flight 4G/5G gate-link offloads of full Flight Operational Quality Assurance (FOQA/FDM) sensor logs (engine temperatures, vibration spectra, hydraulic line pressures, and actuator slew rates).</li>
+        <li><strong>Unsupervised Anomaly Detection:</strong> Deep Autoencoder architectures trained on nominal fleet telemetry baselines to flag subtle multidimensional drift prior to standard threshold alarms.</li>
+        <li><strong>Remaining Useful Life (RUL) Estimation:</strong> Long Short-Term Memory (LSTM) recurrent networks projecting component degradation trajectories and computing confidence-bounded RUL estimates.</li>
+        <li><strong>Digital Twin Synchronization:</strong> Continuous synchronization with a virtual airframe digital twin, enabling maintenance crews to simulate failure modes and evaluate mitigation actions before physical disassembly.</li>
+      </ul>
+    </div>
+
+    <div class="project-gallery">
+      <div class="project-figure">
+        <img src="images/neociel-award.jpg" alt="Japjot Singh receiving the award from ICAO officials in Montreal">
+        <figcaption><strong>Montreal Finals:</strong> Japjot Singh receiving the award on stage at ICAO Headquarters from the ICAO Secretary General and Council President.</figcaption>
+      </div>
+      <div class="project-figure">
+        <img src="images/neociel-team.jpg" alt="Team NEOCIEL on stage at the ICAO Innovation Fair 2025">
+        <figcaption><strong>Team NEOCIEL:</strong> On stage with fellow finalists and aviation leaders at the ICAO Innovation Fair in Montreal, Canada.</figcaption>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <h2>Airworthiness Compliance &amp; Operational Integration</h2>
+      <p>
+        A central tenet of the NEOCIEL proposal was strict compliance with civil aviation regulatory frameworks:
+      </p>
+      <ul>
+        <li><strong>EASA Part-145 &amp; Part-M:</strong> Automated generation of digital work orders and maintenance task cards verified against Continuing Airworthiness Management Organization (CAMO) standards.</li>
+        <li><strong>Traceability:</strong> Unalterable audit trails for every AI-derived health prediction, ensuring that human-in-the-loop Licensed Aircraft Maintenance Engineers (LAME) retain ultimate release-to-service authority.</li>
+        <li><strong>Supply Chain Logistics:</strong> Dynamic coupling of RUL horizons with spare parts inventory systems to ensure replacement LRUs (Line Replaceable Units) are staged at destination gates prior to scheduled aircraft arrival.</li>
+      </ul>
+    </div>
+
     <div class="project-actions">
       <a class="visit" target="_blank" rel="noopener noreferrer" href="https://prezi.com/view/TmXpXaAwWkDo2iLOLOwO/?referral_token=0Q1pQwlnB3FN">
-        Visit Project <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        View Prezi Presentation <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a class="visit secondary" target="_blank" rel="noopener noreferrer" href="https://www.icao.int/">
+        ICAO Innovation Portal <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
       </a>
     </div>
   </div>

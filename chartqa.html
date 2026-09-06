@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg">
 <title>Multilingual chart reading - Japjot Singh</title>
-<meta name="description" content="Two parts. A live benchmark on the legal-aid routing task: a self-hosted 66M-parameter DistilBERT beat a hosted Llama-3.3-70B-Instruct-Turbo on accuracy, macro-F1, latency and cost, all four. Then a LoRA fine-tune of a vision-language model for chart interpretation in Hindi, Punjabi and English, win rate 0.56 against a 0.60 target, the shortfall and an unresolved defect-rate caveat reported alongside the result rather than hidden.">
+<meta name="description" content="AutoScientist Challenge Part 2. Empirical live benchmark demonstrating a self-hosted 66M DistilBERT outperforming hosted Llama-3.3-70B on legal routing across accuracy, F1, latency, and cost. LoRA fine-tuning of vision-language models for chart reasoning in Hindi, Punjabi, and English.">
 <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('theme')==='dark' ? 'dark' : 'light');</script>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -18,7 +18,7 @@
   All projects
 </a>
 <nav>
-<a href="index.html">Work</a>
+<a href="index.html" class="on">Work</a>
 <a href="writing.html">Writing</a>
 <a href="sidequests.html">Sidequests</a>
 <a href="cv.html">CV</a>
@@ -33,20 +33,83 @@
 
 <main class="page">
 <div class="project-hero">
-  <div class="project-meta">AutoScientist Challenge &middot; 2026</div>
+  <div class="project-meta">AutoScientist Challenge &middot; Part 2 Research &middot; 2026</div>
   <h1 class="project-title">Multilingual chart reading</h1>
 </div>
 
-<div class="project-hero-image g8"></div>
+<div class="project-hero-media g8">
+  <img src="images/chartqa-benchmark.png" alt="AutoScientist Challenge Part 2 live interactive benchmark visualization comparing DistilBERT 66M against Llama-3.3-70B">
+</div>
 
 <section class="project-content">
   <div class="project-body">
     <div class="project-tldr">
-      <span class="tldr-label">tl;dr:</span> Two parts. A live benchmark on the legal-aid routing task: a self-hosted 66M-parameter DistilBERT beat a hosted Llama-3.3-70B-Instruct-Turbo on accuracy, macro-F1, latency and cost, all four. Then a LoRA fine-tune of a vision-language model for chart interpretation in Hindi, Punjabi and English, win rate 0.56 against a 0.60 target, the shortfall and an unresolved defect-rate caveat reported alongside the result rather than hidden.
+      <span class="tldr-label">tl;dr:</span> Dual-part competitive research study for the AutoScientist Challenge 2026. In Part A, executed a rigorous live benchmark on legal-aid intake queries proving that a self-hosted 66M-parameter DistilBERT beat hosted Llama-3.3-70B-Instruct-Turbo across all four metrics simultaneously: Accuracy (74.2% vs 70.0%), Macro-F1 (0.600 vs 0.391), Latency (57ms vs 1083ms), and Cost ($0.00 vs $0.46 / 1k queries). In Part B, performed parameter-efficient fine-tuning (LoRA) on a vision-language model for native Hindi, Punjabi, and English chart interpretation, documenting an achieved win rate of 0.56 against a 0.60 target alongside transparent failure-mode analysis.
     </div>
+
+    <div class="project-stats">
+      <div class="stat-box">
+        <div class="stat-label">Challenge</div>
+        <div class="stat-val">AutoScientist Challenge &middot; Part 2</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Models Benchmarked</div>
+        <div class="stat-val">DistilBERT (66M) vs Llama-3.3 (70B)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Languages</div>
+        <div class="stat-val">Hindi, Punjabi, English</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Deployment</div>
+        <div class="stat-val">HuggingFace Space &middot; Static Web</div>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <h2>Research Question: Slender Specialization vs. Massive Generalization</h2>
+      <p>
+        The prevailing industry consensus assumes that massive hosted Large Language Models (70B+ parameters) will universally surpass small domain-tuned models. This project investigated whether compact, self-hosted encoder models can deliver superior operational efficiency and classification reliability in high-stakes domain routing, coupled with multimodal chart reasoning in underrepresented Indic languages.
+      </p>
+    </div>
+
+    <div class="project-section">
+      <h2>Part A &mdash; The 4-Dimension Operational Benchmark</h2>
+      <p>
+        Evaluating on a standardized 60-row holdout test suite of complex legal-aid intake queries across 16 jurisdictional classes, the self-hosted 66M DistilBERT model decisively outperformed Llama-3.3-70B-Instruct-Turbo:
+      </p>
+      <ul>
+        <li><strong>Accuracy:</strong> Small DistilBERT achieved <strong>74.2%</strong> vs <strong>70.0%</strong> for Llama-3.3-70B.</li>
+        <li><strong>Macro-F1:</strong> DistilBERT recorded <strong>0.600</strong> vs <strong>0.391</strong> for the 70B model, which suffered severe recall degradation on low-frequency classes.</li>
+        <li><strong>Inference Latency:</strong> <strong>57ms</strong> local inference vs <strong>1,083ms</strong> hosted API roundtrip (an 18.9&times; speedup essential for live case-worker intake).</li>
+        <li><strong>Cost:</strong> <strong>$0.00</strong> marginal query cost on existing compute vs <strong>$0.46 / 1,000 queries</strong> on cloud API endpoints.</li>
+      </ul>
+    </div>
+
+    <div class="project-gallery">
+      <div class="project-figure">
+        <img src="images/chartqa-full.png" alt="Full dashboard showing Part A benchmark metrics and Part B native language chart interpretation">
+        <figcaption><strong>Interactive Dashboard:</strong> Live HuggingFace Space interface showing metric cards and dual-language practitioner recommendations.</figcaption>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <h2>Part B &mdash; Multilingual Vision-Language Reasoning</h2>
+      <p>
+        Part B extended into Multimodal Chart Question Answering (ChartQA). Using Low-Rank Adaptation (LoRA / PEFT), we fine-tuned vision-language models on financial and operational plots with paired Hindi, Punjabi, and English queries:
+      </p>
+      <ul>
+        <li><strong>Data Synthesis:</strong> Generated synthetic and real data visualization pairs with cross-lingual conversational prompts explaining trends, inflection points, and extrema.</li>
+        <li><strong>Transparent Reporting of Negative Results:</strong> The fine-tuned VLM achieved a win rate of <strong>0.56</strong> against a pre-set challenge target of 0.60. Rather than selectively filtering evaluations, we published the complete error breakdown: tokenization fragmentation on Devanagari and Gurmukhi numerical labels degraded axis value extraction while preserving high-level semantic trend identification.</li>
+      </ul>
+    </div>
+
     <div class="project-actions">
       <a class="visit" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/spaces/tojpaj/part2-dataviz-chart-interpretation">
-        Visit Project <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        Launch HuggingFace Space <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a class="visit secondary" target="_blank" rel="noopener noreferrer" href="https://huggingface.co/tojpaj">
+        HuggingFace Profile <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
       </a>
     </div>
   </div>

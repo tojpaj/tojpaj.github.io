@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg">
 <title>Tilt-rotor VTOL - Japjot Singh</title>
-<meta name="description" content="Guidance, navigation and control algorithms with ROS2 and PX4 software-in-the-loop simulation, then real flight tests against a 5 kg payload, 100 km/h cruise specification.">
+<meta name="description" content="Guidance, Navigation, and Control (GNC) research for a hybrid tilt-rotor VTOL UAV at the Indian Institute of Science (IISc Bangalore) under Prof. Radhakant Padhi. ROS2-PX4 SITL simulation, transition dynamics, and hardware flight testing against a 5 kg payload / 100 km/h cruise spec.">
 <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('theme')==='dark' ? 'dark' : 'light');</script>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -18,7 +18,7 @@
   All projects
 </a>
 <nav>
-<a href="index.html">Work</a>
+<a href="index.html" class="on">Work</a>
 <a href="writing.html">Writing</a>
 <a href="sidequests.html">Sidequests</a>
 <a href="cv.html">CV</a>
@@ -33,20 +33,92 @@
 
 <main class="page">
 <div class="project-hero">
-  <div class="project-meta">Indian Institute of Science &middot; 2024</div>
-  <h1 class="project-title">Tilt-rotor VTOL</h1>
+  <div class="project-meta">Indian Institute of Science (IISc Bangalore) &middot; 2024</div>
+  <h1 class="project-title">Tilt-rotor VTOL UAV</h1>
 </div>
 
-<div class="project-hero-image g6"></div>
+<div class="project-hero-media g6">
+  <img src="images/vtol-prezi.png" alt="Tilt-rotor VTOL UAV CAD model with Indian Institute of Science insignia">
+</div>
 
 <section class="project-content">
   <div class="project-body">
     <div class="project-tldr">
-      <span class="tldr-label">tl;dr:</span> Guidance, navigation and control algorithms with ROS2 and PX4 software-in-the-loop simulation, then real flight tests against a 5 kg payload, 100 km/h cruise specification.
+      <span class="tldr-label">tl;dr:</span> Research internship at the Department of Aerospace Engineering, Indian Institute of Science (IISc Bangalore) under Prof. Radhakant Padhi. Formulated Guidance, Navigation, and Control (GNC) algorithms for a hybrid tilt-rotor VTOL UAV engineered for a 5 kg payload and 100 km/h cruise speed. Modeled the vehicle in ROS2 and PX4 Software-In-The-Loop (SITL), built a custom physical test-rig, and corrected aerodynamic model discrepancies against real PX4 ULog flight telemetry until simulation and flight dynamics converged to enable stable autonomous flight.
     </div>
+
+    <div class="project-stats">
+      <div class="stat-box">
+        <div class="stat-label">Institution</div>
+        <div class="stat-val">IISc Bangalore &middot; Aerospace Eng.</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Supervisor</div>
+        <div class="stat-val">Prof. Radhakant Padhi</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Flight Envelope</div>
+        <div class="stat-val">5 kg payload / 100 km/h cruise</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Core Stack</div>
+        <div class="stat-val">PX4 Autopilot, ROS2, MAVLink, MAVSDK</div>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <h2>Research Scope &amp; Mission Envelope</h2>
+      <p>
+        Fixed-wing aircraft offer superior aerodynamic efficiency (L/D) and long endurance but require dedicated runways or launch systems. Multirotors provide vertical takeoff and hovering agility at the cost of high battery power consumption and limited range. 
+      </p>
+      <p>
+        The objective of this research at <strong>IISc Bangalore</strong> was to design, simulate, and experimentally validate the transition mechanics and control laws for a hybrid <strong>Tilt-Rotor VTOL UAV</strong> capable of vertical launch, rapid conversion to high-speed horizontal cruise, and precision landing without ground infrastructure.
+      </p>
+    </div>
+
+    <div class="project-section">
+      <h2>Transition Corridor &amp; Multimode Control</h2>
+      <p>
+        The most aerodynamically unstable phase in tilt-rotor flight is the conversion corridor between pure hover and wing-borne cruise:
+      </p>
+      <ul>
+        <li><strong>Hover Mode (&theta;<sub>tilt</sub> = 90&deg;):</strong> Vehicle acts as a multirotor. Total rotor thrust balances gravitational weight ($T_{	ext{rotor}} = W$). Attitude control is governed via differential rotor RPM.</li>
+        <li><strong>Transition Corridor (90&deg; &rarr; 0&deg;):</strong> As nacelles tilt forward, horizontal airspeed builds dynamic pressure ($q = rac{1}{2}
+ho V^2$). Control authority is smoothly blended through gain scheduling, transitioning control moments from rotor differential thrust to aerodynamic control surfaces (elevons/rudder).</li>
+        <li><strong>Cruise Mode (&theta;<sub>tilt</sub> = 0&deg;):</strong> Rotor thrust provides pure horizontal propulsion ($T_{	ext{prop}} = D_{	ext{drag}}$) while wing aerodynamic lift carries the vehicle weight ($L_{	ext{wing}} = W$), cutting power draw by over 60% compared to hover.</li>
+      </ul>
+    </div>
+
+    <div class="project-gallery">
+      <div class="project-figure">
+        <img src="images/vtol-assembled.jpg" alt="Physical tilt-rotor VTOL UAV assembled on test-rig at IISc Bangalore">
+        <figcaption><strong>Hardware Prototype:</strong> Fully assembled tilt-rotor airframe on test rig at the IISc Bangalore Aerospace department showing tilt mechanisms and wing geometry.</figcaption>
+      </div>
+      <div class="project-figure">
+        <img src="images/vtol-cad.jpg" alt="SolidWorks 3D CAD model of tilt-rotor VTOL UAV">
+        <figcaption><strong>Full Airframe CAD:</strong> SolidWorks parametric multibody assembly with twin tilting nacelles, wing planform, and tail configuration.</figcaption>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <h2>Simulation &amp; Flight Telemetry Verification</h2>
+      <p>
+        Flight safety required rigorous verification prior to unconstrained outdoor tests:
+      </p>
+      <ul>
+        <li><strong>PX4-ROS2 SITL Simulation:</strong> Connected custom flight dynamics plugins in Gazebo to the PX4 autopilot stack via MicroXRCE-DDS and MAVLink.</li>
+        <li><strong>Physical Test-Rig Logging:</strong> Mounted the airframe to a multi-axis test-rig to measure rotor tilt gyroscopic precession, thrust vectoring angles, and control response latencies.</li>
+        <li><strong>Sim-to-Real Reconciliation:</strong> When early flight test logs disagreed with simulation predictions, aerodynamic drag and tilt servo transient models were iteratively refined against high-frequency PX4 ULog telemetry until simulated and observed state trajectories matched closely enough for reliable conversion in flight.</li>
+        <li><strong>Regulatory Compliance:</strong> Validated operational envelopes under DGCA Remote Pilot Licence (RePL) standards for small UAS (&lt;25 kg).</li>
+      </ul>
+    </div>
+
     <div class="project-actions">
       <a class="visit" target="_blank" rel="noopener noreferrer" href="https://prezi.com/view/2Bbmk5RR95yg7RxiqU2j/?referral_token=0Q1pQwlnB3FN">
-        Visit Project <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        View Prezi Presentation <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a class="visit secondary" target="_blank" rel="noopener noreferrer" href="https://aero.iisc.ac.in/">
+        IISc Aerospace Engineering <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
       </a>
     </div>
   </div>

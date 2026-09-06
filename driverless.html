@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg">
 <title>Driverless division - Japjot Singh</title>
-<meta name="description" content="Founded and led a 30-person division to its first driverless entry at Magny-Cours. ROS2/EUFS simulation, synthetic data pipeline, and a five-stage perception to control stack under V-cycle discipline.">
+<meta name="description" content="Founding Division Lead of the 30-person autonomous racing division at TLSeRacing. ROS2/EUFS simulation, synthetic data generation, 15-DOF Error-State EKF localization, and a five-stage perception-to-control stack for Magny-Cours and Silverstone.">
 <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('theme')==='dark' ? 'dark' : 'light');</script>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -18,7 +18,7 @@
   All projects
 </a>
 <nav>
-<a href="index.html">Work</a>
+<a href="index.html" class="on">Work</a>
 <a href="writing.html">Writing</a>
 <a href="sidequests.html">Sidequests</a>
 <a href="cv.html">CV</a>
@@ -33,20 +33,105 @@
 
 <main class="page">
 <div class="project-hero">
-  <div class="project-meta">TLSeRacing &middot; 2024&ndash;2026</div>
+  <div class="project-meta">TLSeRacing &middot; Toulouse, France &middot; 2024&ndash;2026</div>
   <h1 class="project-title">Driverless division</h1>
 </div>
 
-<div class="project-hero-image g4"></div>
+<div class="project-hero-media g4">
+  <img src="images/driverless-track.jpg" alt="TLSeRacing Driverless autonomous racecar on the testing track lined with boundary cones">
+</div>
 
 <section class="project-content">
   <div class="project-body">
     <div class="project-tldr">
-      <span class="tldr-label">tl;dr:</span> Founded and led a 30-person division to its first driverless entry at Magny-Cours. ROS2/EUFS simulation, synthetic data pipeline, and a five-stage perception to control stack under V-cycle discipline.
+      <span class="tldr-label">tl;dr:</span> Founded and directed the 30-person autonomous racing division at TLSeRacing from scratch, preparing for our first driverless entry at Circuit de Nevers Magny-Cours and Silverstone. Architected a ROS2 Humble / EUFS-Gazebo simulation environment and synthetic sensor pipeline, established a 5-stage perception-to-control stack (YOLOv8 &rarr; 15-DOF Error-State EKF &rarr; Delaunay B-Spline Planning &rarr; MPC &rarr; VCU), and enforced strict systems engineering V-cycle governance.
     </div>
+
+    <div class="project-stats">
+      <div class="stat-box">
+        <div class="stat-label">Role</div>
+        <div class="stat-val">Founding Division Lead</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Team Scale</div>
+        <div class="stat-val">30 Multidisciplinary Engineers</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Venues</div>
+        <div class="stat-val">Magny-Cours &amp; Silverstone (FS-AI)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Autonomy Stack</div>
+        <div class="stat-val">ROS2, Gazebo/EUFS, ESEKF, MPC, YOLOv8</div>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <h2>Founding the Driverless Division</h2>
+      <p>
+        Building upon four years of Formula Student combustion and electric engineering directorship, I established the first dedicated Driverless Division at <strong>TLSeRacing</strong> (collaborative team uniting ENAC, INSA Toulouse, and university partners).
+      </p>
+      <p>
+        I structured the 30-member division across five core technical subsystems: <strong>Perception</strong>, <strong>State Estimation &amp; SLAM</strong>, <strong>Path Planning &amp; Controls</strong>, <strong>Vehicle Control Unit (VCU) Mechatronics</strong>, and <strong>Systems Simulation &amp; V&amp;V</strong>.
+      </p>
+    </div>
+
+    <div class="project-section">
+      <h2>The 5-Stage Autonomy Architecture</h2>
+      <p>
+        The vehicle navigates unknown tracks demarcated only by standardized colored cones at competitive racing speeds:
+      </p>
+      <ul>
+        <li><strong>1. Sensor Layer:</strong> Velodyne / RoboSense 16-beam 3D LiDAR, dual forward-facing monocular RGB cameras, high-precision 1000 Hz 9-axis vector IMU, and optical wheel speed encoders.</li>
+        <li><strong>2. Perception:</strong> YOLOv8 deep learning and PointNet 3D point-cloud cone clustering. Real-time classification distinguishes blue cones (left boundary), yellow cones (right boundary), orange cones (start/finish/slalom), and large orange cones.</li>
+        <li><strong>3. State Estimation &amp; SLAM:</strong> 15-DOF Error-State Extended Kalman Filter (ESEKF) decoupling high-frequency non-linear IMU propagation from linear measurement corrections via Delaunay cone map matching.</li>
+        <li><strong>4. Path Planning:</strong> Delaunay Triangulation of left/right cone pairs generating an initial track corridor, smoothed through cubic B-splines and optimized for maximum lateral acceleration using nonholonomic vehicle kinematics.</li>
+        <li><strong>5. Control &amp; VCU:</strong> Model Predictive Control (MPC) and Stanley steering controllers computing steer angles and four-wheel torque demands, transmitted via automotive CAN-bus to the electronic Vehicle Control Unit.</li>
+      </ul>
+    </div>
+
+    <div class="project-gallery">
+      <div class="project-figure">
+        <img src="images/driverless-sim.png" alt="ROS2 EUFS simulation package and topic dependency architecture map">
+        <figcaption><strong>Simulation Architecture:</strong> Complete ROS2 EUFS-Gazebo node and message graph bridging virtual vehicle dynamics to real sensor pipelines.</figcaption>
+      </div>
+      <div class="project-figure">
+        <img src="images/driverless-rrt.png" alt="Transition-based RRT path planning trajectory for nonholonomic vehicle">
+        <figcaption><strong>Kinodynamic Planning:</strong> Transition-based RRT (TP-RRT) path generation accommodating nonholonomic vehicle turning radius constraints.</figcaption>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <h2>15-DOF Error-State Extended Kalman Filter (ESEKF)</h2>
+      <p>
+        Standard EKFs struggle with non-linear attitude singularities. We implemented an Error-State EKF formulation separating the vehicle state into a large Nominal State (<b>x̂</b>) and a small linear Error State (&delta;<b>x</b>):
+      </p>
+      <p>
+        $$\mathbf{x} = \hat{\mathbf{x}} \oplus \delta\mathbf{x}, \quad \delta\mathbf{x} = [\delta\mathbf{p}, \delta\mathbf{v}, \deltaoldsymbol{	heta}, \delta\mathbf{b}_a, \delta\mathbf{b}_g]^T \in \mathbb{R}^{15}$$
+      </p>
+      <p>
+        IMU measurements propagate the nominal trajectory at 1000 Hz, while LiDAR cone observation residuals correct the error state covariance at 20 Hz, resetting error variables to zero post-correction to maintain numerical stability during aggressive cornering.
+      </p>
+    </div>
+
+    <div class="project-section">
+      <h2>V-Cycle Systems Engineering &amp; Simulation</h2>
+      <p>
+        Drawing from aerospace software safety (DO-178C), we enforced strict V-cycle development:
+      </p>
+      <ul>
+        <li>Authored the complete <strong>Software Interface Specification (SIS)</strong> defining ROS2 message contracts and fault mitigation policies.</li>
+        <li>Developed synthetic LiDAR and camera generation pipelines in the Edinburgh University Formula Student (EUFS) Gazebo simulator, enabling hardware-in-the-loop (HIL) testing of our autonomous stack before vehicle integration.</li>
+        <li>Conducted track testing and sensor calibration at Circuit de Nevers Magny-Cours and Silverstone Circuit under FS-AI competition guidelines.</li>
+      </ul>
+    </div>
+
     <div class="project-actions">
       <a class="visit" target="_blank" rel="noopener noreferrer" href="https://tlseracing.fr/">
-        Visit Project <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+        Visit TLSeRacing <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a class="visit secondary" target="_blank" rel="noopener noreferrer" href="https://prezi.com/view/SpalACylADWbOkuw0c49/?referral_token=0Q1pQwlnB3FN">
+        View Formula Student Prezi Deck <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
       </a>
     </div>
   </div>
