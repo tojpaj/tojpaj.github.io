@@ -42,7 +42,6 @@ template = """<!doctype html>
 <nav>
 <a href="index.html">Work</a>
 <a href="writing.html">Writing</a>
-<a href="sidequests.html">Sidequests</a>
 <a href="cv.html">CV</a>
 <a href="about.html">About</a>
 <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false">

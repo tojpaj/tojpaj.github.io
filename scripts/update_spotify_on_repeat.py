@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Sync user's Spotify short-term top tracks to the 'On Repeat' section in sidequests.html."""
+"""Sync user's Spotify short-term top tracks to the 'On Repeat' section in about.html."""
 
 import os
 import re
@@ -13,7 +13,7 @@ if SPOTIFY_DIR not in sys.path:
 from scan_spotify import get_client
 
 REPO_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-HTML_PATH = os.path.join(REPO_DIR, 'sidequests.html')
+HTML_PATH = os.path.join(REPO_DIR, 'about.html')
 IMAGES_DIR = os.path.join(REPO_DIR, 'images')
 
 def sanitize_slug(name):
@@ -105,18 +105,18 @@ def update_sidequests_html():
     with open(HTML_PATH, 'r', encoding='utf-8') as f:
         content = f.read()
         
-    pattern = r'(<div class="eyebrow"[^>]*>On Repeat</div>\s*<div class="rows flush"[^>]*>)(.*?)(</div>\s*<div class="eyebrow">Recent Shows</div>)'
+    pattern = r'(<div class="eyebrow"[^>]*>On Repeat</div>\s*<div class="rows flush"[^>]*>)(.*?)(</div>\s*<div class="eyebrow">(?:On Screen|Recent Shows)</div>)'
     replacement = r'\g<1>' + '\n' + rows_html + '\n' + r'\g<3>'
     
     new_content, count = re.subn(pattern, replacement, content, flags=re.DOTALL)
     if count == 0:
-        print("Error: Could not find On Repeat section in sidequests.html")
+        print("Error: Could not find On Repeat section in about.html")
         sys.exit(1)
         
     with open(HTML_PATH, 'w', encoding='utf-8') as f:
         f.write(new_content)
         
-    print("\nUpdated On Repeat in sidequests.html successfully!")
+    print("\nUpdated On Repeat in about.html successfully!")
 
 if __name__ == '__main__':
     update_sidequests_html()

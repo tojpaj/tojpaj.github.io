@@ -5,14 +5,14 @@ requests. Deploys to GitHub Pages as-is.
 
 | File | Purpose |
 |---|---|
-Nav order across all pages: **Work, Sidequests, CV, About**.
+Nav order across all pages: **Work, Writing, CV, About**.
 
 | File | Purpose |
 |---|---|
 | `index.html` | Work. Header, a full-viewport card carousel, and eight hidden detail panels. |
-| `sidequests.html` | Camera roll (one strip), On Repeat (real Spotify tracks), Writing. |
+| `writing.html` | Writing. Essays and notes. |
 | `cv.html` | Minimal CV: bio, Download-PDF, short About, Experience, Education; the PDF carries full detail (skills, awards, societies, projects). |
-| `about.html` | Personal: Life list, The Workspace photos, and a Say hello closing with socials. |
+| `about.html` | Personal: Camera roll, On Repeat, On Screen, Favorite Reads, Life list, The Workspace photos, and Say hello closing with socials. |
 | `style.css` | Shared. |
 | `site.js` | Shared: custom cursor, theme toggle, detail-overlay open/close, carousel arrows. |
 | `fonts/inter-variable.woff2` | Self-hosted Inter (variable, weights 100-900), same-origin. |
