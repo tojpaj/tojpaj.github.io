@@ -21,7 +21,7 @@ Nav order across all pages: **Work, Sidequests, CV, About**.
 ## Deploy
 
 ```bash
-cd ~/jjenac.github.io
+cd ~/tojpaj.github.io
 git init -b main
 git add .
 git commit -m "Initial site"
@@ -172,5 +172,5 @@ narrow/touch viewports (`max-width:900px`), since there's no hover to preview on
 `JapjotSingh_CV.pdf` is a copy. After rebuilding the LaTeX source:
 
 ```bash
-cp ~/mit-phd-application/cv/JapjotSingh_CV_Academic.pdf ~/jjenac.github.io/JapjotSingh_CV.pdf
+cp ~/mit-phd-application/cv/JapjotSingh_CV_Academic.pdf ~/tojpaj.github.io/JapjotSingh_CV.pdf
 ```
