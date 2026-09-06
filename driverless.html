@@ -106,12 +106,23 @@
       <p>
         Standard EKFs struggle with non-linear attitude singularities. We implemented an Error-State EKF formulation separating the vehicle state into a large Nominal State (<b>x̂</b>) and a small linear Error State (&delta;<b>x</b>):
       </p>
-      <p>
-        $$\mathbf{x} = \hat{\mathbf{x}} \oplus \delta\mathbf{x}, \quad \delta\mathbf{x} = [\delta\mathbf{p}, \delta\mathbf{v}, \deltaoldsymbol{	heta}, \delta\mathbf{b}_a, \delta\mathbf{b}_g]^T \in \mathbb{R}^{15}$$
+      <p style="font-family: 'SF Mono', Consolas, Monaco, monospace; font-size: 15px; background: var(--chip); padding: 12px 16px; border-radius: 8px; border: 1px solid var(--line);">
+        <strong>x</strong> = <strong>x̂</strong> &oplus; &delta;<strong>x</strong>, &nbsp; where &delta;<strong>x</strong> = [&delta;<strong>p</strong>, &delta;<strong>v</strong>, &delta;<strong>&theta;</strong>, &delta;<strong>b</strong><sub>a</sub>, &delta;<strong>b</strong><sub>g</sub>]<sup>T</sup> &in; &#8477;<sup>15</sup>
       </p>
       <p>
         IMU measurements propagate the nominal trajectory at 1000 Hz, while LiDAR cone observation residuals correct the error state covariance at 20 Hz, resetting error variables to zero post-correction to maintain numerical stability during aggressive cornering.
       </p>
+    </div>
+
+    <div class="project-gallery">
+      <div class="project-figure">
+        <img src="images/driverless-isup-pres.png" alt="iSUP Racing Formula Student Team of ISAE SUPAERO presentation deck">
+        <figcaption><strong>Driverless Division Deck:</strong> Technical architecture presentation created for the Formula Student autonomous racing team at ISAE SUPAERO.</figcaption>
+      </div>
+      <div class="project-figure">
+        <img src="images/driverless-sensors.png" alt="State estimation exteroceptive and proprioceptive sensor fusion stack">
+        <figcaption><strong>Sensor Fusion Architecture:</strong> SBG Systems Ellipse-2N RTK GNSS/IMU integration with EUFS vehicle coordinate conventions (REP 103/105).</figcaption>
+      </div>
     </div>
 
     <div class="project-section">

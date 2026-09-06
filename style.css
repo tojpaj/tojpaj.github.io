@@ -340,6 +340,15 @@ transition:background-color .2s ease, transform .15s ease-out;
   background:var(--chip); border-color:var(--muted2);
 }
 
+.prezi-embed-wrapper{
+  position:relative; width:100%; padding-top:56.25%; margin:24px 0 32px 0;
+  border-radius:15px; overflow:hidden; background:#000;
+  box-shadow:0 8px 30px rgba(0,0,0,.08), inset 0 0 0 1px var(--ring);
+}
+.prezi-embed-wrapper iframe{
+  position:absolute; top:0; left:0; width:100%; height:100%; border:0;
+}
+
 /* ---------------- lightbox overlay ---------------- */
 .lightbox-overlay {
   position: fixed; inset: 0; z-index: 200;

@@ -94,13 +94,14 @@
     </div>
 
     <div class="project-section">
-      <h2>Part B &mdash; Multilingual Vision-Language Reasoning</h2>
+      <h2>Part B &mdash; Multilingual Vision-Language Reasoning (VLM)</h2>
       <p>
-        Part B extended into Multimodal Chart Question Answering (ChartQA). Using Low-Rank Adaptation (LoRA / PEFT), we fine-tuned vision-language models on financial and operational plots with paired Hindi, Punjabi, and English queries:
+        Part B extended into Multimodal Chart Question Answering (ChartQA). Using Low-Rank Adaptation (LoRA / PEFT), we fine-tuned <strong>google/gemma-3-4b-it-VLM</strong> to answer analytical queries over charts directly in Hindi, Punjabi, or English &mdash; executed via AutoScientist's real training API (<code>client.autoscientist.create()</code>):
       </p>
       <ul>
-        <li><strong>Data Synthesis:</strong> Generated synthetic and real data visualization pairs with cross-lingual conversational prompts explaining trends, inflection points, and extrema.</li>
-        <li><strong>Transparent Reporting of Negative Results:</strong> The fine-tuned VLM achieved a win rate of <strong>0.56</strong> against a pre-set challenge target of 0.60. Rather than selectively filtering evaluations, we published the complete error breakdown: tokenization fragmentation on Devanagari and Gurmukhi numerical labels degraded axis value extraction while preserving high-level semantic trend identification.</li>
+        <li><strong>Multilingual Dataset:</strong> 1,260 curated examples (420 English + 420 Hindi + 420 Punjabi) paired with 100 domain-specific financial and operational chart plots.</li>
+        <li><strong>True Native Adaptation:</strong> Unlike competing submissions that bolted on an English translation layer post-hoc, the model was fine-tuned directly on vernacular syntactic tokens and numerals.</li>
+        <li><strong>Transparent Reporting of Negative Results:</strong> The fine-tuned VLM achieved a win rate of <strong>0.56</strong> against a pre-set challenge target of 0.60. Rather than selectively filtering evaluations, we published the complete error breakdown: tokenization fragmentation on Devanagari and Gurmukhi numerical labels degraded granular axis value extraction while preserving robust high-level semantic trend reasoning.</li>
       </ul>
     </div>
 
