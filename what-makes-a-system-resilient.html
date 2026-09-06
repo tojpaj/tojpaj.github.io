@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg">
+<title>What makes a system resilient? - Japjot Singh</title>
+<meta name="description" content="A working note on awareness, causal significance, centrality, and resilience in dynamic systems.">
+<script>document.documentElement.setAttribute('data-theme', localStorage.getItem('theme')==='dark' ? 'dark' : 'light');</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="essay-page">
+
+<header class="project-header">
+<div class="bar">
+<a href="writing.html" class="back-link">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+  All writing
+</a>
+<nav>
+<a href="index.html">Work</a>
+<a href="writing.html" class="on">Writing</a>
+<a href="sidequests.html">Sidequests</a>
+<a href="cv.html">CV</a>
+<a href="about.html">About</a>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false">
+<svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+<svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 21 12.79z"/></svg>
+</button>
+</nav>
+</div>
+</header>
+
+<main class="page">
+<article class="essay-article">
+  <header class="essay-hero">
+    <div class="essay-meta">Working note &middot; 06 September 2026 &middot; Systems engineering</div>
+    <h1 class="essay-title">What makes a system resilient?</h1>
+    <p class="essay-deck">A working hypothesis about awareness, causal significance, and the paths a system keeps open under stress.</p>
+    <div class="writing-tags" aria-label="Topics">
+      <span>resilience</span><span>causality</span><span>centrality</span><span>systems thinking</span>
+    </div>
+  </header>
+
+  <aside class="essay-draft-note">
+    <strong>This is intentionally a working note.</strong>
+    <p>Anything in square brackets is a prompt for me to replace with my own argument, experience, example, or source before I call this essay finished.</p>
+  </aside>
+
+  <section class="essay-section">
+    <h2>1. Start with the question, not the metric</h2>
+    <p>We often call a system, team, model, or component “important” before agreeing on what importance means. The question behind this note is simpler and harder: <em>what lets a system keep mattering when its conditions change?</em></p>
+    <p class="prompt">[Open with the moment, project, or observation that made this question feel urgent to me. Keep it concrete: what was changing, and what did the system need to preserve?]</p>
+  </section>
+
+  <section class="essay-section">
+    <h2>2. Translate the whiteboard into questions</h2>
+    <p>The board holds a chain of ideas rather than a finished theory. I want this essay to make each link explicit enough to challenge.</p>
+
+    <div class="translation-wrap">
+      <table class="translation-table">
+        <thead>
+          <tr>
+            <th scope="col">Whiteboard fragment</th>
+            <th scope="col">Question this essay needs to answer</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Trust, range, and bias</th>
+            <td>What can the observer know, where are the limits of the model, and what would make a measure credible?</td>
+          </tr>
+          <tr>
+            <th scope="row">Centrality and random walks</th>
+            <td>Does a prominent position in a graph reveal influence, or only where attention tends to accumulate?</td>
+          </tr>
+          <tr>
+            <th scope="row">Awareness, integrated information, state space</th>
+            <td>What must a system represent or integrate about its own situation in order to adapt intelligently?</td>
+          </tr>
+          <tr>
+            <th scope="row">Causality and transition probability</th>
+            <td>Which changes actually alter what happens next, rather than merely correlating with it?</td>
+          </tr>
+          <tr>
+            <th scope="row">Hysteresis, validity, stress</th>
+            <td>How do history, recovery, and stress reveal whether a system has resilience rather than inertia?</td>
+          </tr>
+          <tr>
+            <th scope="row">Hypothesis to policy</th>
+            <td>Under which conditions should a model be allowed to guide a decision or intervention?</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="prompt">[Say what these phrases meant to me when I wrote them. In particular, clarify the phrase on the board that reads roughly “perpetually non-transitional.”]</p>
+  </section>
+
+  <section class="essay-section">
+    <h2>3. State a hypothesis that could fail</h2>
+    <blockquote class="working-hypothesis">
+      <p>“A system is resilient and dynamically significant when <span class="prompt">[finish this in one sentence]</span>.”</p>
+    </blockquote>
+    <p>That sentence should name a mechanism, a boundary, and a way it could be wrong. “Resilient” cannot just mean stable; a system can be stable because it is frozen. The interesting case is a system that changes without losing the capacities that matter.</p>
+    <p class="prompt">[Define the system boundary, the time horizon, the value it must preserve, and the observation that would falsify the hypothesis.]</p>
+  </section>
+
+  <section class="essay-section">
+    <h2>4. A minimal model of the idea</h2>
+    <figure class="essay-model">
+      <figcaption>From observation to action — a model to sharpen, not a conclusion</figcaption>
+      <div class="essay-model-flow">
+        <div class="essay-model-node">
+          <span class="essay-model-number">1</span>
+          <strong>State space</strong>
+          <span>What states can this system enter?</span>
+        </div>
+        <span class="essay-model-arrow" aria-hidden="true">→</span>
+        <div class="essay-model-node">
+          <span class="essay-model-number">2</span>
+          <strong>Awareness</strong>
+          <span>What does it integrate about its current state?</span>
+        </div>
+        <span class="essay-model-arrow" aria-hidden="true">→</span>
+        <div class="essay-model-node">
+          <span class="essay-model-number">3</span>
+          <strong>Causal leverage</strong>
+          <span>What intervention changes the next states?</span>
+        </div>
+        <span class="essay-model-arrow" aria-hidden="true">→</span>
+        <div class="essay-model-node">
+          <span class="essay-model-number">4</span>
+          <strong>Resilience</strong>
+          <span>What remains possible after stress and recovery?</span>
+        </div>
+      </div>
+      <p class="essay-model-caption">[Explain whether this is a loop, a hierarchy, or something else. Add the feedback paths and time scales that the simple line hides.]</p>
+    </figure>
+  </section>
+
+  <section class="essay-section">
+    <h2>5. Centrality is a clue, not a conclusion</h2>
+    <p>A system element can be structurally central yet causally downstream. A graph can tell me where relations concentrate; it cannot, by itself, tell me what would happen if I intervened. I therefore want to treat centrality as a useful place to look, not a verdict about what matters.</p>
+    <p class="prompt">[Choose a real example: a component, variable, team, or model that looked central but was not the best intervention point—or the reverse. Explain the mechanism, not only the graph.]</p>
+    <p class="citation-prompt">[Add a source here on centrality versus causal influence, then state exactly which kind of centrality I mean: structural, perturbational, causal, or control-theoretic.]</p>
+  </section>
+
+  <section class="essay-section">
+    <h2>6. Awareness needs an operational meaning</h2>
+    <p>“Awareness” is doing a lot of work on the board. Here it should not be a shortcut for consciousness. It needs to mean something observable: a system’s capacity to form, update, and use an integrated representation of the states relevant to its survival or purpose.</p>
+    <p class="prompt">[Explain whether I am invoking integrated information theory as a literal metric, a metaphor, a research lead, or a contrast case. Name the variables that would make awareness measurable in this system.]</p>
+  </section>
+
+  <section class="essay-section">
+    <h2>7. Resilience includes memory</h2>
+    <p>Hysteresis matters because the route into a state can change the route out. Two systems may look identical now and still respond differently because they carry different histories. That distinction helps separate genuine recovery from the temporary appearance of normality.</p>
+    <p class="prompt">[Describe the stressor, the recovery path, and the irreversible or slow-to-reverse change that would count as hysteresis. Explain what “valid under stress” means for the example.]</p>
+  </section>
+
+  <section class="essay-section">
+    <h2>8. Turn the hypothesis into a policy</h2>
+    <p>A model earns its place in a decision only when it says what to do differently. If centrality identifies candidates, awareness describes the information available, and causal reasoning estimates the effect of an intervention, then a policy can make its assumptions visible.</p>
+    <ol class="essay-steps">
+      <li>Name the system, boundary, stakeholders, and time horizon.</li>
+      <li>Define the relevant state variables and the transitions between them.</li>
+      <li>Specify a feasible intervention and the outcome it is meant to change.</li>
+      <li>Stress the system, inspect recovery and hysteresis, and compare alternatives.</li>
+      <li>State the conditions under which the policy should be trusted—and when it should defer.</li>
+    </ol>
+    <p class="prompt">[Write the actual policy rule. What evidence must converge before I act? What uncertainty, bias, or missing model should stop me from acting?]</p>
+  </section>
+
+  <section class="essay-section">
+    <h2>9. Keep one real system in view</h2>
+    <p>Abstract language is valuable only if it survives contact with an example. The example can be an engineered system, an organisation, an AI agent, or a personal practice—but it should be small enough to make the state space, causal intervention, and stress test visible.</p>
+    <p class="prompt">[Introduce my example. Use one scene, diagram, or before-and-after transition. Then return to it in each section above.]</p>
+  </section>
+
+  <section class="essay-section">
+    <h2>10. What would change my mind?</h2>
+    <p class="prompt">[Close by naming the evidence that would revise this hypothesis, the question I am still unable to answer, and the next experiment, conversation, or reading that could move it forward.]</p>
+  </section>
+
+  <aside class="essay-research-note">
+    <strong>Research trail to verify before publication</strong>
+    <ul>
+      <li>[A source on causal intervention and counterfactual reasoning]</li>
+      <li>[A source on when graph centrality tracks—or fails to track—causal influence]</li>
+      <li>[A source on changeability, evolvability, or resilience under shifting contexts]</li>
+      <li>[A source that supports or challenges the intended use of integrated information theory]</li>
+    </ul>
+  </aside>
+
+  <footer class="essay-footer">
+    <a href="writing.html">← All writing</a>
+    <span class="sp">Draft framework &middot; v0.1</span>
+  </footer>
+</article>
+</main>
+
+<script src="site.js" defer></script>
+</body>
+</html>
