@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="favicon.svg">
 <title>HawkEYE - Japjot Singh</title>
-<meta name="description" content="Surveillance and search-and-rescue UAV capstone project at Thapar Institute of Engineering and Technology, co-supervised by Drs. Ghosh and Sharma. GAN-based image enhancement, SVM/KNN real-time target recognition, and 20+ hours of logged flight validation.">
+<meta name="description" content="Surveillance and search-and-rescue autonomous UAV capstone project at Thapar Institute of Engineering and Technology, co-supervised by Dr. Debayani Ghosh and Dr. Surbhi Sharma. F450 quadcopter, Pixhawk autopilot, Raspberry Pi 4 with Google Coral Edge TPU, SRGAN super-resolution image reconstruction, and real-time facial recognition on DroneFace.">
 <script>document.documentElement.setAttribute('data-theme', localStorage.getItem('theme')==='dark' ? 'dark' : 'light');</script>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -32,70 +32,117 @@
 
 <main class="page">
 <div class="project-hero">
-  <div class="project-meta">Surveillance &amp; Rescue UAV &middot; BEng Capstone &middot; 2023</div>
+  <div class="project-meta">Thapar Institute of Engineering &amp; Technology &middot; BEng Capstone &middot; 2023</div>
   <h1 class="project-title">HawkEYE</h1>
 </div>
 
 <div class="project-hero-media g3">
-  <img src="images/hawkeye-prezi.png" alt="HawkEYE Prezi title canvas showing aerial video downlink, face recognition, and license plate reading">
+  <img src="images/hawkeye-prezi.png" alt="HawkEYE - Autonomous Surveillance and Search-and-Rescue UAV">
 </div>
 
 <section class="project-content">
   <div class="project-body">
     <div class="project-tldr">
-      <span class="tldr-label">tl;dr:</span> Undergraduate capstone project at Thapar Institute of Engineering and Technology, co-supervised by Dr. Debayani Ghosh and Dr. Surbhi Sharma over a full academic year. Selected by the department as one of its strongest capstone projects. Architected an autonomous airborne surveillance and disaster search-and-rescue payload: built a Generative Adversarial Network (GAN) enhancement pipeline yielding a 13% recognition accuracy improvement on custom aerial imagery under atmospheric turbulence, integrated real-time SVM and KNN classifiers for facial detection and license-plate tracking, and logged 20+ hours of physical flight validation.
+      <span class="tldr-label">tl;dr:</span> Undergraduate flagship capstone project for the Bachelor of Engineering at Thapar Institute of Engineering and Technology, co-supervised by Dr. Debayani Ghosh and Dr. Surbhi Sharma. Architected and constructed a custom autonomous surveillance and disaster search-and-rescue UAS based on an F450 quadcopter airframe, Pixhawk 2.4.8 autopilot, Raspberry Pi 4 companion computer, and Google Coral USB Edge TPU. Developed an end-to-end edge AI vision pipeline: implemented a Super-Resolution Generative Adversarial Network (SRGAN) to reconstruct low-resolution aerial facial crops degraded by flight vibration and altitude haze (+13% accuracy improvement), coupled with MTCNN face detection, FaceNet 128-dimensional embedding extraction, and low-latency SVM/KNN classification on the DroneFace dataset. Validated through 20+ hours of physical autonomous flight testing with real-time GPS coordinate geotagging and telemetry transmission.
     </div>
 
     <div class="project-stats">
       <div class="stat-box">
-        <div class="stat-label">Role &amp; Team</div>
-        <div class="stat-val">Lead Avionics &middot; Team 78</div>
+        <div class="stat-label">Academic Framework</div>
+        <div class="stat-val">Thapar Institute &middot; Team 78</div>
       </div>
       <div class="stat-box">
         <div class="stat-label">Supervisors</div>
         <div class="stat-val">Dr. D. Ghosh &amp; Dr. S. Sharma</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">Recognition</div>
-        <div class="stat-val">Department Flagship Capstone</div>
+        <div class="stat-label">Edge AI &amp; Avionics</div>
+        <div class="stat-val">Coral Edge TPU &middot; Pixhawk &middot; RPi4</div>
       </div>
       <div class="stat-box">
-        <div class="stat-label">Flight Testing</div>
-        <div class="stat-val">20+ Hours Autonomous Flight</div>
+        <div class="stat-label">Computer Vision</div>
+        <div class="stat-val">SRGAN (+13% Acc) &middot; FaceNet</div>
       </div>
     </div>
 
     <div class="project-section">
-      <h2>Mission Overview &amp; Disaster Response</h2>
+      <h2>Mission Overview: Edge AI in Aerial Search &amp; Rescue</h2>
       <p>
-        During emergency response scenarios—such as flood rescues, structural collapses, and perimeter surveillance—aerial drones provide vital situational awareness. However, low-altitude UAV video downlinks routinely suffer from optical blur, vibration noise, high-contrast shadows, and atmospheric turbulence, causing conventional off-the-shelf vision models to fail.
+        During emergency disaster scenarios&mdash;such as flash floods, structural building collapses, and remote perimeter surveillance&mdash;aerial unmanned aerial systems (UAS) provide critical first-response situational awareness. However, video feeds captured from low-to-medium altitude drones suffer severe degradation: high-frequency motor vibrations, aerodynamic buffeting, atmospheric optical turbulence, and extreme perspective angles cause standard computer vision models to collapse.
       </p>
       <p>
-        <strong>HawkEYE</strong> was conceived to solve this critical bottleneck by marrying edge computer vision with autonomous flight control, delivering real-time target identification, facial feature extraction, and license plate reading directly to emergency responders.
+        <strong>HawkEYE</strong> was engineered to solve this operational limitation by combining autonomous robotic flight navigation with hardware-accelerated edge deep learning. Designed to operate both autonomously and under manual supervisor override, the drone continuously scans designated search corridors, detects human targets, reconstructs degraded facial features, and transmits target GPS coordinates to rescue coordinators in real time.
       </p>
     </div>
 
+    <div class="project-gallery">
+      <div class="project-figure">
+        <img src="images/hawkeye-drone-hardware.jpg" alt="Assembled HawkEYE F450 quadcopter UAS with Pixhawk flight controller, GPS mast, and Raspberry Pi 4 companion computer">
+        <figcaption><strong>Flight-Ready UAS Prototype:</strong> The fully assembled HawkEYE quadcopter featuring DJI F450 glass-fiber reinforced arms, Pixhawk 2.4.8 autopilot, Neo-M8N GPS mast, and onboard Raspberry Pi 4 companion computer.</figcaption>
+      </div>
+      <div class="project-figure">
+        <img src="images/hawkeye-architecture.png" alt="HawkEYE End-to-End Hardware and Software System Architecture Diagram">
+        <figcaption><strong>System Architecture:</strong> Complete hardware and processing pipeline detailing inter-bus communications between Pixhawk autopilot, Raspberry Pi 4, Google Coral USB Edge TPU, camera gimbal, MAVLink telemetry, and remote cloud storage.</figcaption>
+      </div>
+    </div>
+
     <div class="project-section">
-      <h2>Deep Learning &amp; Computer Vision Architecture</h2>
+      <h2>Hardware Avionics &amp; Edge Compute Architecture</h2>
       <p>
-        The HawkEYE vision pipeline processes downlinked digital video streams through a multi-stage neural and statistical processing stack:
+        The physical drone was engineered from the component level for endurance, computational throughput, and vibrational damping:
       </p>
       <ul>
-        <li><strong>GAN Super-Resolution &amp; Deblurring:</strong> Implemented a conditional Generative Adversarial Network (cGAN) tailored for low-altitude aerial perspectives. The network reconstructs fine structural details degraded by camera vibration and altitude haze, boosting downstream classification accuracy by <strong>13%</strong> across our benchmark dataset.</li>
-        <li><strong>Real-Time Detection Head:</strong> Coupled Support Vector Machines (SVM) with radial basis function kernels and tuned K-Nearest Neighbors (KNN) algorithms for low-latency target classification on constrained hardware.</li>
-        <li><strong>Automated Object Extraction:</strong> Designed tailored extraction heads for human facial detection (Haar cascades + deep feature embeddings) and vehicle license plate recognition (optical character segmentation), maintaining tracking stability through continuous camera pan-tilt-zoom adjustments.</li>
+        <li><strong>Airframe &amp; Propulsion:</strong> F450 quadcopter configuration powered by 1000KV brushless DC motors, 30A Electronic Speed Controllers (ESCs), 1045 propellers, and an 11.1V 3S LiPo high-discharge battery pack.</li>
+        <li><strong>Autopilot &amp; Navigation:</strong> Pixhawk 2.4.8 32-bit ARM Cortex-M4 flight controller running PX4/ArduPilot firmware, paired with an external Neo-M8N GPS/compass module elevated on an anti-interference mast.</li>
+        <li><strong>Edge Intelligence Unit:</strong> A Raspberry Pi 4 Model B (4GB RAM) acting as the companion computer, bridged to the Pixhawk over high-baud UART utilizing the MAVLink micro air vehicle protocol.</li>
+        <li><strong>Neural Acceleration:</strong> Integrated a <strong>Google Coral USB Edge TPU Accelerator</strong> capable of executing 4 trillion operations per second (TOPS) at 0.5 watts per TOPS, offloading heavy tensor operations from the host CPU.</li>
+        <li><strong>Vibration Isolation:</strong> Implemented dual-stage polyurethane vibration dampening mounting plates under the flight controller and camera rig to suppress propeller motor harmonics.</li>
+      </ul>
+    </div>
+
+    <div class="project-gallery">
+      <div class="project-figure">
+        <img src="images/hawkeye-srgan.png" alt="Super-Resolution Generative Adversarial Network (SRGAN) Architecture and Feature Enhancement">
+        <figcaption><strong>SRGAN Super-Resolution Pipeline:</strong> Deep residual network with skip connections and adversarial discriminator training, reconstructing fine facial landmarks from heavily pixelated aerial crops.</figcaption>
+      </div>
+      <div class="project-figure">
+        <img src="images/hawkeye-bench-testing.jpg" alt="HawkEYE avionics and telemetry bench testing setup">
+        <figcaption><strong>Avionics Bench Testing:</strong> Laboratory sensor alignment, electronic speed controller calibration, MAVLink telemetry loopback, and coordinate axis verification prior to outdoor flight trials.</figcaption>
+      </div>
+      <div class="project-figure">
+        <img src="images/hawkeye-payload.jpg" alt="Close-up view of onboard power distribution and sensor mount">
+        <figcaption><strong>Payload &amp; Power Architecture:</strong> Close-up view of the central power distribution board, step-down voltage regulators, and companion compute harness.</figcaption>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <h2>Computer Vision: SRGAN Super-Resolution &amp; FaceNet</h2>
+      <p>
+        The core computer vision pipeline processes downlinked digital video through a three-tier neural inference architecture:
+      </p>
+      <ul>
+        <li><strong>Multi-Task Cascaded CNN (MTCNN):</strong> Performs fast three-stage face detection and bounding box regression (P-Net, R-Net, O-Net) to locate facial regions even under partial occlusion.</li>
+        <li><strong>SRGAN Super-Resolution Enhancement:</strong> In aerial surveillance at altitudes of 5&ndash;15 meters, facial crops often measure fewer than 20&times;20 pixels. We trained a Super-Resolution Generative Adversarial Network (SRGAN) with perceptual loss (VGG feature space) to upscale low-resolution facial crops by 4&times;, restoring sharp boundary contours and boosting downstream model classification accuracy by <strong>+13%</strong>.</li>
+        <li><strong>FaceNet Deep Embeddings:</strong> Fed the enhanced crops into a fine-tuned FaceNet architecture, producing compact 128-dimensional hyperspherical vector embeddings invariant to lighting and modest pose variations.</li>
+        <li><strong>Fast Classification &amp; Geotagging:</strong> Evaluated Support Vector Machines (SVM) with RBF kernels and K-Nearest Neighbors (KNN) classifiers against the aerial <em>DroneFace</em> benchmark dataset, achieving ~75% top-1 identification accuracy. Upon target identification, the system tags the current frame with telemetry coordinates from the GPS module and triggers an instant alert payload to ground emergency coordinators.</li>
       </ul>
     </div>
 
     <div class="project-section">
-      <h2>Flight Envelope &amp; Experimental Testing</h2>
-      <p>
-        The physical UAS was built and evaluated across rigorous field testing criteria:
-      </p>
+      <h2>Flight Testing &amp; Empirical Validation</h2>
       <ul>
-        <li><strong>Flight Time &amp; Stability:</strong> Completed over <strong>20 hours of logged flight time</strong> evaluating telemetry transmission, GPS waypoint navigation, and video latency under variable wind conditions.</li>
-        <li><strong>Telemetry &amp; Ground Control Station:</strong> Integrated MAVLink communication with custom mission planners, providing real-time bounding box overlays and target geospatial coordinates directly to ground operators.</li>
-        <li><strong>Team Collaboration:</strong> Developed collaboratively by Team 78 (Japjot Singh, Arpit Sharma, Raghav Chauhan, Shrey Litoria, Udhay Bansal) under the continuous mentorship of the Electronics and Computer Science faculty.</li>
+        <li><strong>20+ Flight Hours:</strong> Completed extensive field flight tests on campus grounds, evaluating GPS waypoint holding, RTL (Return-to-Launch) failsafe logic, and wireless video stream latency.</li>
+        <li><strong>Distance &amp; Altitude Profiling:</strong> Systematically mapped model accuracy across altitudes from 2m to 15m and horizontal offsets up to 20m, identifying optimal operational flight cones for surveillance orbits.</li>
+        <li><strong>IEEE Standards Adherence:</strong> Designed in compliance with IEEE P7001 (Transparency of Autonomous Systems), IEEE 2851-2020 (Safe Operation of UAS), and IEEE 1490-2011 (COTS UAS Civilian Aerospace Applications).</li>
+      </ul>
+    </div>
+
+    <div class="project-section">
+      <h2>Team &amp; Academic Leadership</h2>
+      <ul>
+        <li><strong>Team 78:</strong> Raghav Chauhan, Japjot Singh, Udhay Bansal, Arpit Sharma, Shrey Litoria.</li>
+        <li><strong>Faculty Supervisors:</strong> Dr. Debayani Ghosh (Assistant Professor) &amp; Dr. Surbhi Sharma (Associate Professor).</li>
+        <li><strong>Department:</strong> Department of Electronics and Communication Engineering, Thapar Institute of Engineering &amp; Technology, Patiala, India.</li>
       </ul>
     </div>
 

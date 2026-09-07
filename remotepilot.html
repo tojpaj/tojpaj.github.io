@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg">
+<title>Remote Pilot Station & Subsystem - Japjot Singh</title>
+<meta name="description" content="ENAC Semester 8 Transversal Capstone project for Planenac and the AirENAC SkySplit call for tenders. Engineered a Remote Pilot Station (RPS) Ground Tool in JavaFX with an interactive Navigation Display, APDLC (CPDLC) and AAR (ADS-C) datalinks, MBSE SysML architectural design, and ED-202A aeronautical cybersecurity risk analysis for unmanned cargo aircraft.">
+<script>document.documentElement.setAttribute('data-theme', localStorage.getItem('theme')==='dark' ? 'dark' : 'light');</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="project-page">
+
+<header class="project-header">
+<div class="bar">
+<a href="index.html" class="back-link">
+  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+  All projects
+</a>
+<nav>
+<a href="index.html" class="on">Work</a>
+<a href="writing.html">Writing</a>
+<a href="cv.html">CV</a>
+<a href="about.html">About</a>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false">
+<svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+<svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</button>
+</nav>
+</div>
+</header>
+
+<main class="page">
+<div class="project-hero">
+  <div class="project-meta">ENAC &middot; AirENAC SkySplit &middot; Transversal Capstone &middot; 2025</div>
+  <h1 class="project-title">Remote Pilot Station &amp; Subsystem</h1>
+</div>
+
+<div class="project-hero-media g8">
+  <img src="images/remotepilot-hero.png" alt="Remote Pilot Station and Subsystem - Ground Tool and Airborne Architecture for Unmanned Cargo Transport">
+</div>
+
+<section class="project-content">
+  <div class="project-body">
+    <div class="project-tldr">
+      <span class="tldr-label">tl;dr:</span> Transversal capstone engineering project for the ENAC MSc IATSED (Semester 8), responding to the AirENAC SkySplit initiative separating passenger and baggage/cargo transportation. Working as Planenac, the aircraft manufacturer awarded the remotely piloted cargo aircraft sub-project, our 4-person team architected and implemented the complete Remote Pilot System enabling an operator to monitor, navigate, and communicate with an unmanned cargo aircraft. Engineered an interactive JavaFX Ground Tool with a full Navigation Display (ND) featuring direct manipulation flight plan modification, integrated APDLC (CPDLC-based Aircraft Pilot Data-link Communications) and AAR (ADS-C-based Automatic Aircraft Reporting), modeled the end-to-end system and software architecture in SysML (Visual Paradigm / Capella), and executed an aeronautical cybersecurity risk assessment adhering to the ED-202A / ED-203A framework.
+    </div>
+
+    <div class="project-stats">
+      <div class="stat-box">
+        <div class="stat-label">Role &amp; Team</div>
+        <div class="stat-val">System &amp; Software Arch &middot; 4 Members</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Academic Framework</div>
+        <div class="stat-val">ENAC MSc IATSED &middot; Sem 8</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Ground Station HMI</div>
+        <div class="stat-val">JavaFX &middot; Interactive ND &middot; MVC</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Standards &amp; Protocols</div>
+        <div class="stat-val">CPDLC (APDLC) &middot; ADS-C (AAR) &middot; ED-202A</div>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <h2>The SkySplit Initiative: Remotely Piloted Cargo Aviation</h2>
+      <p>
+        Airline operator <strong>AirENAC</strong> launched the <em>SkySplit</em> project to explore a radical paradigm shift in civil aviation: physically decoupling passenger transport from baggage and high-yield cargo freight. By operating dedicated, unmanned remotely piloted cargo aircraft, airlines can achieve dramatic improvements in fuel optimization, payload volume, turnaround cycles, and route flexibility.
+      </p>
+      <p>
+        Within this operational tender, our team represented <strong>Planenac</strong>, the aerospace manufacturer tasked with delivering the proof-of-concept for the <strong>Remote Pilot System</strong>. The objective was to design, specify, verify, and implement both the Ground System (Remote Pilot Station &mdash; RPS) and the Airborne System interface, maintaining situational awareness and positive aircraft control across all operational flight phases.
+      </p>
+    </div>
+
+    <div class="project-gallery">
+      <div class="project-figure">
+        <img src="images/remotepilot-nd-screen.png" alt="JavaFX Ground System Navigation Display with Interactive Flight Planning">
+        <figcaption><strong>Interactive Navigation Display (ND):</strong> JavaFX ground tool featuring real-time waypoint plotting, vector compass rose, surrounding air traffic display, active leg tracking, and direct-to clearance execution.</figcaption>
+      </div>
+      <div class="project-figure">
+        <img src="images/remotepilot-hmi.png" alt="Ground Station Operator Interface and Flight Controls">
+        <figcaption><strong>Ground Tool Interface:</strong> Modular cockpit workstation integrating situational awareness displays, APDLC message dispatching, guidance targets (flight level, airspeed, vertical speed, heading), and ATC renegotiation panels.</figcaption>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <h2>Ground Station HMI &amp; Direct-Manipulation Navigation Display</h2>
+      <p>
+        Under the mentorship of lead HMI lecturer <strong>Catherine Letondal</strong>, our team engineered the Ground Tool in Java (JavaFX) following strict Model-View-Controller (MVC) and GoF design patterns (Observer, Factory, Singleton, Strategy):
+      </p>
+      <ul>
+        <li><strong>Interactive Navigation Display (ND):</strong> Modeled after modern commercial glass-cockpit avionics, the ND displays active route legs, upcoming waypoints, top of climb/descent points, and surrounding ADS-B traffic.</li>
+        <li><strong>Direct Manipulation Routing:</strong> Unlike traditional Flight Management Systems (FMS) that require tedious textual coordinate entry on a CDU keyboard, our Ground Tool implements tactile mouse-driven direct manipulation. Remote pilots can interactively drag waypoint handles, rubber-band route legs around weather hazards, and execute &ldquo;Direct-To&rdquo; rerouting with immediate visual feedback.</li>
+        <li><strong>Reusable Desktop Libraries:</strong> Encapsulated core interaction dynamics into an independent, modular <code>dragzoomrotate</code> graphics package, completely decoupled from the underlying airspace state model via event-driven Java bindings.</li>
+      </ul>
+    </div>
+
+    <div class="project-section">
+      <h2>Airborne Avionics &amp; Datalink Communications</h2>
+      <p>
+        To ensure safe interoperability within standard Air Traffic Management (ATM) environments, the Ground System and Airborne System exchange messages over two standardized digital datalink applications:
+      </p>
+      <ul>
+        <li><strong>Aircraft Pilot Data-Link Communications (APDLC):</strong> Adapted from international CPDLC (Controller-Pilot Data Link Communications) and ICAO GOLD (Global Operational Data Link Document) message standards. Enables bidirectional exchange of flight plan clearances, vertical manoeuvre negotiations (e.g. altitude step climbs), and emergency squawk instructions.</li>
+        <li><strong>Automatic Aircraft Reporting (AAR):</strong> Adapted from the principles of ADS-C (Automatic Dependent Surveillance &mdash; Contract), periodically downlinking flight telemetry (airspeed, Mach, barometric altitude, pitch, roll, heading, fuel burn) and event-triggered alerts for situational awareness display.</li>
+      </ul>
+    </div>
+
+    <div class="project-gallery">
+      <div class="project-figure">
+        <img src="images/remotepilot-ibd1.png" alt="SysML Internal Block Diagram Part 1: High Level System Architecture">
+        <figcaption><strong>SysML IBD &mdash; Top-Level Architecture:</strong> High-level system decomposition showing Ground Station subsystems, bidirectional wireless datalinks (APDLC / AAR), and Airborne Baseline Avionics interfaces.</figcaption>
+      </div>
+      <div class="project-figure">
+        <img src="images/remotepilot-ibd2.png" alt="SysML Internal Block Diagram Part 2: Ground System Structural Design">
+        <figcaption><strong>SysML IBD &mdash; Ground Station Subsystems:</strong> Detailed internal wiring of the Ground Tool showing Launcher bootstrap, HMI panels, AirspaceModel data bindings, and Datalink Communication modules.</figcaption>
+      </div>
+      <div class="project-figure">
+        <img src="images/remotepilot-ibd3.png" alt="SysML Internal Block Diagram Part 3: Airborne Processing & Execution">
+        <figcaption><strong>SysML IBD &mdash; Airborne Avionics:</strong> Command execution pipeline detailing onboard message parsing, autopilot mode guidance arbitration, and telemetry report generators.</figcaption>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <h2>Model-Based Systems Engineering (MBSE)</h2>
+      <p>
+        The entire operational lifecycle and architectural framework were defined under strict Model-Based Systems Engineering (MBSE) discipline using SysML across <strong>Visual Paradigm</strong> and <strong>Eclipse Capella</strong>:
+      </p>
+      <ul>
+        <li><strong>System Description Document (SDD):</strong> Authored the end-to-end operational requirements, mission operational scenarios, use-case diagrams, context boundaries, and functional block definitions.</li>
+        <li><strong>Software Description Document (SoftDD):</strong> Documented package structures, class diagrams, state machine transitions, sequence diagrams for clearance transactions, and JUnit unit/regression test suites.</li>
+        <li><strong>Traceability Matrix:</strong> Established complete bidirectional traceability linking client operational scenarios directly to SysML requirements, software classes, and verification test cases.</li>
+      </ul>
+    </div>
+
+    <div class="project-section">
+      <h2>Aeronautical Cybersecurity Risk Assessment (ED-202A)</h2>
+      <p>
+        Because the aircraft relies entirely on digital datalinks for navigation and flight guidance, security engineering was a primary design pillar. We conducted a systematic aeronautical security assessment complying with the <strong>ED-202A / ED-203A (DO-326A / DO-356A)</strong> Airworthiness Security Process:
+      </p>
+      <ul>
+        <li><strong>Context Establishment:</strong> Identified primary system assets, security perimeters, trust boundaries, and threat sources across RF links, ground stations, and maintenance interfaces.</li>
+        <li><strong>Security Risk Assessment:</strong> Evaluated vulnerability vectors including RF jamming, man-in-the-middle datalink spoofing, unauthorized command injection into APDLC, and denial of service (DoS) on ADS-C telemetry downlinks.</li>
+        <li><strong>Risk Treatment &amp; Architecture:</strong> Implemented cryptographic authentication requirements, message sequence numbering, timestamp anti-replay verification, and an automated &ldquo;lost link&rdquo; failsafe mode returning the aircraft to a pre-programmed loiter waypoint upon signal loss.</li>
+      </ul>
+    </div>
+
+    <div class="project-section">
+      <h2>Team &amp; Academic Supervision</h2>
+      <ul>
+        <li><strong>Planenac Engineering Team:</strong> Jules Barrieu, Japjot Singh, Vladim&iacute;r &Scaron;nejd, Hoang Nam Nguyen.</li>
+        <li><strong>Academic Faculty:</strong> Catherine Letondal (HMI Lead Lecturer), ENAC MSc International Air Transport Systems Engineering &amp; Design (IATSED S8).</li>
+      </ul>
+    </div>
+
+    <div class="project-actions">
+      <a class="visit" target="_blank" rel="noopener noreferrer" href="https://www.enac.fr/">
+        ENAC Toulouse <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a class="visit secondary" target="_blank" rel="noopener noreferrer" href="https://www.eurocae.net/publications/standards-catalogue/">
+        EUROCAE ED-202A Standard <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+<a href="mailto:japjot.singh@alumni.enac.fr" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+<a href="https://www.linkedin.com/in/japjot" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+<a href="https://github.com/tojpaj" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+<a href="https://huggingface.co/tojpaj" aria-label="Hugging Face"><svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM8.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm7 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM12 16c-2.3 0-4.3-1.4-5.2-3.5h10.4c-.9 2.1-2.9 3.5-5.2 3.5z"/><circle cx="2.5" cy="12" r="2.5"/><circle cx="21.5" cy="12" r="2.5"/></svg></a>
+<a href="https://www.kaggle.com/jjtojpaj" aria-label="Kaggle"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.34-.246.526-.246h3.256c.141 0 .235.04.281.118.046.077.04.168-.012.27l-5.734 5.76 6.012 7.64c.068.082.092.174.072.276z"/></svg></a>
+<span class="sp">Toulouse, France</span>
+</footer>
+
+</main>
+
+<script src="site.js" defer></script>
+</body>
+</html>
