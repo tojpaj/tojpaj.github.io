@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg">
+<title>Dynamic Stock Keeping - Japjot Singh</title>
+<meta name="description" content="IIT Madras Business Data Management (BDM) Capstone Project. Fieldwork and invoice digitization of 260 transactions across 4 textile suppliers for Handloom Shoppe (Patan), restock clustering, seasonality scatter plots, and inventory optimization awarded Grade S.">
+<script>document.documentElement.setAttribute('data-theme', localStorage.getItem('theme')==='dark' ? 'dark' : 'light');</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="project-page">
+
+<header class="project-header">
+<div class="bar">
+<a href="index.html" class="back-link">
+  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+  All projects
+</a>
+<nav>
+<a href="index.html" class="on">Work</a>
+<a href="writing.html">Writing</a>
+<a href="cv.html">CV</a>
+<a href="about.html">About</a>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false">
+<svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+<svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</button>
+</nav>
+</div>
+</header>
+
+<main class="page">
+<div class="project-hero">
+  <div class="project-meta">IIT Madras &middot; BDM Capstone Project &middot; 2023</div>
+  <h1 class="project-title">Dynamic Stock Keeping</h1>
+</div>
+
+<div class="project-hero-media g8">
+  <img src="images/handloom-hero.png" alt="Dynamic Stock Keeping Capstone Project overview showing fieldwork, digitized invoices, and inventory analytics">
+</div>
+
+<section class="project-content">
+  <div class="project-body">
+    <div class="project-tldr">
+      <span class="tldr-label">tl;dr:</span> Capstone project for the Diploma in Data Science at the Indian Institute of Technology Madras (IIT Madras), awarded the highest academic grade of <strong>&lsquo;S&rsquo; (10/10)</strong>. Solved inventory management and stockout challenges in small-scale retail lacking Point of Sale (POS) software. Executed on-site fieldwork at <em>Handloom Shoppe</em> (Patan, Gujarat), collecting and digitizing 260 manual supplier invoices across four major textile mills (Jain Handlooms, Origin Handlooms, Smart Fab, Shri Vinayak Traders). Engineered descriptive statistical baselines across 22 product categories, built Flourish seasonality scatter plots and variant bubble charts, pinpointed capital locked in slow-moving stock, and modeled optimal restocking cadence and combo bundling.
+    </div>
+
+    <div class="project-stats">
+      <div class="stat-box">
+        <div class="stat-label">Institution</div>
+        <div class="stat-val">IIT Madras &middot; BS in Data Science</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Client</div>
+        <div class="stat-val">Handloom Shoppe (Patan)</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Data Scope</div>
+        <div class="stat-val">260 Invoices &middot; 4 Suppliers &middot; 22 Lines</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Capstone Grade</div>
+        <div class="stat-val">Grade S &middot; 10/10 (Highest Distinction)</div>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <h2>The Field Challenge: Offline Blindspots in Traditional Retail</h2>
+      <p>
+        Across India&rsquo;s semi-urban commercial centers, millions of independent micro-retailers operate entirely without digital Point of Sale (POS) terminals or enterprise resource planning (ERP) systems. Inventory ordering is traditionally driven by informal intuition, memory, and occasional visual shelf checks.
+      </p>
+      <p>
+        This creates acute operational vulnerabilities: shopkeepers experience severe stockouts of high-velocity goods during peak festive seasons (Diwali, New Year, and wedding periods), while simultaneously tying up scarce working capital in slow-moving merchandise that depreciates on shelves.
+      </p>
+      <p>
+        As part of the Business Data Management (BDM) Capstone at <strong>IIT Madras</strong>, I partnered with <strong>Handloom Shoppe</strong>, a traditional textile and home furnishing enterprise in Patan, Gujarat. Through on-site fieldwork, I audited the store&rsquo;s complete physical paper archives, extracting and transcribing raw handwritten bills across an entire financial year into a structured tabular schema.
+      </p>
+    </div>
+
+    <div class="project-gallery">
+      <div class="project-figure">
+        <img src="images/handloom-fieldwork.jpg" alt="Japjot Singh auditing and digitizing purchase bills on-site at Handloom Shoppe in Patan">
+        <figcaption><strong>On-Site Fieldwork:</strong> Auditing physical paper invoices with the shop proprietor at Handloom Shoppe, Patan, Gujarat.</figcaption>
+      </div>
+      <div class="project-figure">
+        <img src="images/handloom-bill-origin.jpg" alt="Raw supplier invoice from Origin Handlooms">
+        <figcaption><strong>Raw Primary Data:</strong> Sample supplier invoice from Origin Handlooms showing itemized descriptions, tax rates, and purchase values.</figcaption>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <h2>Data Engineering &amp; Categorical Architecture</h2>
+      <p>
+        The shop sourced inventory from four primary textile manufacturers, each using distinct invoicing conventions, non-standard item descriptions, and varying tax allocations:
+      </p>
+      <ul>
+        <li><strong>Jain Handlooms:</strong> Primary manufacturer for furnishing fabrics, blanket covers, and curtains.</li>
+        <li><strong>Origin Handlooms:</strong> Supplier of bed sheets, quilts, blankets, and premium bedding.</li>
+        <li><strong>Smart Fab:</strong> Specialized in protective covers (washing machine covers, table covers, mattress protectors).</li>
+        <li><strong>Shri Vinayak Traders:</strong> Bulk distributor for plastic floor mats, door mats, and yoga mats.</li>
+      </ul>
+      <p>
+        I engineered a unified data dictionary covering 260 distinct transactions: date of invoice, harmonized product category (22 distinct classes), granular item description, product codes, purchase volume, physical unit of measurement (meters, pieces, kg, sq.ft.), and GST tax tiers (CGST, SGST, IGST).
+      </p>
+    </div>
+
+    <div class="project-gallery">
+      <div class="project-figure">
+        <img src="images/handloom-scatter.png" alt="Frequency Scatter Plot across All Vendors throughout the financial year">
+        <figcaption><strong>Replenishment Frequency Scatter Plot:</strong> Visualizing temporal purchasing intervals across 22 product lines throughout the financial year.</figcaption>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <h2>Exploratory Analytics: Uncovering Inventory Concentration</h2>
+      <p>
+        Parametric and non-parametric statistical breakdowns exposed critical operational insights previously invisible to the proprietor:
+      </p>
+      <ul>
+        <li><strong>Capital Concentration:</strong> Furnishing Fabric alone constituted <strong>40.15% of all transactions (104 purchases)</strong> and accounted for roughly <strong>50% of the total financial value</strong> tied up in inventory at any point in the year.</li>
+        <li><strong>High-Value Skew:</strong> While Bed Sheets and Bed Servers represented a lower transaction count (17.7% and 1.5% respectively), they commanded very high unit prices, functioning as luxury capital items that required targeted cashflow planning.</li>
+        <li><strong>Velocity Disparity:</strong> Towels and seasonal mats were procured only once or twice annually in bulk, whereas Furnishing Fabric required consistent weekly replenishments.</li>
+      </ul>
+    </div>
+
+    <div class="project-gallery">
+      <div class="project-figure">
+        <img src="images/handloom-bubble.png" alt="Variant Bubble Hierarchy Chart showing sku diversity across categories">
+        <figcaption><strong>Variant Bubble Hierarchy:</strong> Mapping sku diversity within parent categories to distinguish multi-variant fabric lines from single-sku items.</figcaption>
+      </div>
+      <div class="project-figure">
+        <img src="images/handloom-pie.png" alt="Stock Value Distribution Pie Chart across all vendor lines">
+        <figcaption><strong>Capital Distribution:</strong> Monetary value breakdown highlighting Furnishing Fabric as the dominant capital commitment.</figcaption>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <h2>Volume Trendlines &amp; Restock Clustering</h2>
+      <p>
+        By modeling purchase date against order quantity in Flourish, I constructed seasonal volume trendlines and restocking clusters:
+      </p>
+      <ul>
+        <li><strong>Excess Sku Identification:</strong> Severe volume fluctuations in Furnishing Fabric trendlines revealed that certain sub-variants were remaining unsold on shelves, accumulating as depreciating dead stock while other variants faced recurring stockouts.</li>
+        <li><strong>Vendor Credit Leverage:</strong> Establishing that Jain Handlooms and Origin Handlooms represented the overwhelming majority of recurring purchases allowed the retailer to negotiate short-term credit lines and volume rebate tiers based on documented multi-year patronage.</li>
+      </ul>
+    </div>
+
+    <div class="project-gallery">
+      <div class="project-figure">
+        <img src="images/handloom-trend.png" alt="Product Volume Trendline Chart showing procurement volume over time">
+        <figcaption><strong>Volume Trendlines:</strong> Highlighting order velocity and seasonal peaks across distinct textile categories.</figcaption>
+      </div>
+      <div class="project-figure">
+        <img src="images/handloom-cluster.png" alt="Cluster Restock Analysis showing quarterly replenishment cycles">
+        <figcaption><strong>Restock Clusters:</strong> Quarterly procurement grouping to optimize cashflow allocation before peak retail seasons.</figcaption>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <h2>Strategic Recommendations &amp; Operational Impact</h2>
+      <p>
+        The final project deliverable provided the business owner with an actionable inventory playbook and an accessible Google Sheets dashboard:
+      </p>
+      <ul>
+        <li><strong>Staggered Procurement Cadence:</strong> Weekly reorder cycles established for Furnishing Fabric, with stepped increases prior to Diwali and New Year. Bulk orders for Bed Sheets, Curtains, and Mats concentrated into two windows (September&ndash;October and December&ndash;January).</li>
+        <li><strong>Dead Capital Pruning:</strong> Recommended phasing out low-turnover, negative-margin items (Baby Sheets, Mattress Protectors, and standalone Pillows) that occupied disproportionate storage space without driving repeat footfall.</li>
+        <li><strong>Combo Merchandising:</strong> Formulated bundle offerings pairing high-velocity core fabrics with slower-moving complementary variants (e.g. Sofa Fabric + Cushion Covers) to accelerate capital recovery.</li>
+        <li><strong>Self-Sustaining Digital Tracker:</strong> Trained the shop owner to log new invoices and sales transactions directly in an automated spreadsheet template, removing dependence on manual calculators and paper registers.</li>
+      </ul>
+    </div>
+
+    <div class="project-gallery">
+      <div class="project-figure">
+        <img src="images/iitm-portal-grade.png" alt="IIT Madras Academic Portal showing Grade S in Business Data Management Project">
+        <figcaption><strong>IIT Madras Academic Portal:</strong> Official progress record confirming Letter Grade &lsquo;S&rsquo; (Outstanding / 10.0) in the BDM Capstone Project.</figcaption>
+      </div>
+    </div>
+
+    <div class="project-actions">
+      <a class="visit" target="_blank" rel="noopener noreferrer" href="https://drive.google.com/drive/folders/1AoDJkw4y5n6rrob8s19ZC8uucPYjOecT?usp=sharing">
+        View Primary Data &amp; Field Records <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a class="visit secondary" target="_blank" rel="noopener noreferrer" href="https://study.iitm.ac.in/ds/">
+        IIT Madras BS Degree <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+<a href="mailto:japjot.singh@alumni.enac.fr" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+<a href="https://www.linkedin.com/in/japjot" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+<a href="https://github.com/tojpaj" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+<a href="https://huggingface.co/tojpaj" aria-label="Hugging Face"><svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM8.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm7 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM12 16c-2.3 0-4.3-1.4-5.2-3.5h10.4c-.9 2.1-2.9 3.5-5.2 3.5z"/><circle cx="2.5" cy="12" r="2.5"/><circle cx="21.5" cy="12" r="2.5"/></svg></a>
+<a href="https://www.kaggle.com/jjtojpaj" aria-label="Kaggle"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.34-.246.526-.246h3.256c.141 0 .235.04.281.118.046.077.04.168-.012.27l-5.734 5.76 6.012 7.64c.068.082.092.174.072.276z"/></svg></a>
+<span class="sp">Toulouse, France</span>
+</footer>
+
+</main>
+
+<script src="site.js" defer></script>
+</body>
+</html>

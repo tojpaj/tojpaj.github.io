@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="favicon.svg">
+<title>Movie Sentiment Prediction - Japjot Singh</title>
+<meta name="description" content="IIT Madras Machine Learning Practice (CS2008P) Capstone Project, awarded Grade S. Large-scale sentiment prediction on 160K+ reviews combining TF-IDF text representations and tabular film metadata via Scipy sparse matrix fusion, SGDClassifier, ROC-AUC 0.81, and 81.5% accuracy.">
+<script>document.documentElement.setAttribute('data-theme', localStorage.getItem('theme')==='dark' ? 'dark' : 'light');</script>
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="project-page">
+
+<header class="project-header">
+<div class="bar">
+<a href="index.html" class="back-link">
+  <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+  All projects
+</a>
+<nav>
+<a href="index.html" class="on">Work</a>
+<a href="writing.html">Writing</a>
+<a href="cv.html">CV</a>
+<a href="about.html">About</a>
+<button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode" aria-pressed="false">
+<svg class="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+<svg class="i-moon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+</button>
+</nav>
+</div>
+</header>
+
+<main class="page">
+<div class="project-hero">
+  <div class="project-meta">IIT Madras &middot; ML Capstone Project &middot; 2023</div>
+  <h1 class="project-title">Movie Sentiment Prediction</h1>
+</div>
+
+<div class="project-hero-media g10">
+  <img src="images/sentiment-hero.png" alt="Movie Sentiment Prediction project architecture and performance benchmark">
+</div>
+
+<section class="project-content">
+  <div class="project-body">
+    <div class="project-tldr">
+      <span class="tldr-label">tl;dr:</span> Capstone project for Machine Learning Practice (<code>CS2008P</code>) in the IIT Madras BS in Data Science program, awarded the highest grade of <strong>&lsquo;S&rsquo; (10/10)</strong>. Built a competitive binary sentiment classification system on a large-scale multimodal benchmark of 160,000+ movie reviews. Fused high-dimensional n-gram TF-IDF representations of raw critic reviews with structured tabular film metadata (audience approval scores, runtime, release date seasonality, reviewer historical frequency, and distributor encodings) via Scipy sparse matrix horizontal stacking. Benchmarked an extensive suite of linear, margin-based, and regularized classifiers (SGDClassifier, LogisticRegressionCV, Ridge, LightGBM, and MLPs), achieving <strong>81.5% classification accuracy</strong> and an <strong>ROC-AUC of 0.81</strong> on holdout test evaluation.
+    </div>
+
+    <div class="project-stats">
+      <div class="stat-box">
+        <div class="stat-label">Institution</div>
+        <div class="stat-val">IIT Madras &middot; BS in Data Science</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Corpus</div>
+        <div class="stat-val">160,000+ Reviews &middot; Dual-Stream</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Holdout Metrics</div>
+        <div class="stat-val">81.5% Accuracy &middot; 0.81 ROC-AUC</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Capstone Grade</div>
+        <div class="stat-val">Grade S &middot; 10/10 (Highest Distinction)</div>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <h2>The Benchmark: Blending Unstructured Text with Tabular Metadata</h2>
+      <p>
+        Standard natural language processing benchmarks evaluate sentiment prediction purely on isolated sentences or paragraphs. In practical entertainment media, commercial recommendation systems, and market intelligence, reviews never exist in a vacuum&mdash;they are accompanied by rich tabular and contextual metadata describing the film, its release window, box office magnitude, and the historical rigor of the critic.
+      </p>
+      <p>
+        The <strong>IIT Madras Machine Learning Practice (MLP) Project</strong> presented a competitive challenge: predict binary sentiment (&lsquo;Positive&rsquo; vs &lsquo;Negative&rsquo;) across a dataset of over <strong>160,000 film critiques</strong> compiled from Rotten Tomatoes and IMDb. The dataset combined noisy, colloquial review text with tabular attributes spanning <code>audienceScore</code>, <code>runtimeMinutes</code>, <code>boxOffice</code> revenue, critic status (<code>isTopCritic</code>, <code>isFrequentReviewer</code>), <code>genre</code>, theatrical and streaming release dates, and studio <code>distributor</code>.
+      </p>
+    </div>
+
+    <div class="project-gallery">
+      <div class="project-figure">
+        <img src="images/sentiment-corr.png" alt="Feature correlation matrix across tabular metadata variables">
+        <figcaption><strong>Metadata Correlations:</strong> Pearson and Spearman correlation matrix across numerical variables (audience ratings, runtime, review volume).</figcaption>
+      </div>
+      <div class="project-figure">
+        <img src="images/sentiment-audience.png" alt="Audience score distribution histogram across movie records">
+        <figcaption><strong>Audience Score Distribution:</strong> Bimodal distribution across review ratings requiring robust mean/median imputation and min-max scaling.</figcaption>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <h2>Dual-Stream Preprocessing &amp; Sparse Matrix Stacking</h2>
+      <p>
+        The core architectural challenge was uniting two fundamentally different data modalities without memory explosion or information loss:
+      </p>
+      <ul>
+        <li><strong>Text Stream:</strong> Applied text cleaning, punctuation removal, and TF-IDF feature weighting (sublinear TF scaling, unigrams and bigrams, <code>max_features=2,500</code>, <code>min_df=7</code>) to capture nuanced critique phrasing while discarding idiosyncratic typos.</li>
+        <li><strong>Tabular Stream:</strong> Handled extensive missing values through strategic imputation&mdash;leveraging <code>SimpleImputer(strategy='mean')</code> for numerical ratings, KNN imputation for continuous metrics, and parsing textual box-office strings (e.g. converting <code>$24.5M</code> into normalized floating-point values). Extracted cyclical release features (theatrical vs streaming month) to capture holiday blockbuster seasonality.</li>
+        <li><strong>Scipy Sparse Fusion:</strong> One-hot encoded high-cardinality categorical variables (distributors, primary genres, movie IDs) and horizontally concatenated them with the high-dimensional TF-IDF vectors using <code>scipy.sparse.hstack</code>. This preserved a compressed sparse CSR representation that fit comfortably in system RAM and prevented out-of-memory bottlenecks during batch matrix multiplications.</li>
+      </ul>
+    </div>
+
+    <div class="project-section">
+      <h2>Model Architecture Exploration &amp; Regularization</h2>
+      <p>
+        With a composite feature matrix spanning tens of thousands of sparse dimensions, I benchmarked an extensive suite of discriminative classifiers:
+      </p>
+      <ul>
+        <li><strong>Stochastic Gradient Descent (SGDClassifier):</strong> Configured with hinge loss (approximating a Linear Support Vector Machine) and modified Huber loss. Trained using optimal learning rate schedules and $L_2$ penalty (<code>alpha=1e-5</code>, <code>max_iter=10,000</code>). SGD demonstrated superior convergence velocity and memory efficiency on high-dimensional text-tabular sparse matrices.</li>
+        <li><strong>Logistic Regression &amp; Cross-Validation:</strong> Evaluated Newton-Cholesky, SAG, and L-BFGS solvers with $L_1$ and $L_2$ penalties. Employed <code>LogisticRegressionCV</code> with 3-fold cross-validation to prevent overfitting on rare n-grams.</li>
+        <li><strong>Regularized Ridge Classifiers:</strong> Benchmarked analytical least-squares and SAG solvers with cross-validated penalty tuning.</li>
+        <li><strong>Tree-Based Ensembles &amp; MLPs:</strong> Assessed LightGBM and multi-layer perceptron neural networks (<code>MLPClassifier</code>), validating that carefully regularized linear and margin-based models consistently outperformed deep models on the sparse vocabulary space.</li>
+      </ul>
+    </div>
+
+    <div class="project-gallery">
+      <div class="project-figure">
+        <img src="images/sentiment-roc.png" alt="Receiver Operating Characteristic (ROC) curve showing 0.81 AUC on holdout evaluation">
+        <figcaption><strong>Empirical ROC Curve:</strong> Receiver Operating Characteristic curve demonstrating an Area Under Curve (AUC) of <strong>0.81</strong> across classification thresholds.</figcaption>
+      </div>
+      <div class="project-figure">
+        <img src="images/sentiment-confusion.png" alt="Confusion Matrix on 32,552 holdout test reviews showing 81.96% accuracy">
+        <figcaption><strong>Confusion Matrix:</strong> Detailed holdout evaluation (N = 32,552) showing 81.96% overall accuracy and 0.80 macro-F1 across sentiment classes.</figcaption>
+      </div>
+      <div class="project-figure">
+        <img src="images/iitm-portal-grade.png" alt="IIT Madras Academic Portal showing Grade S in Machine Learning Practice Project">
+        <figcaption><strong>IIT Madras Academic Portal:</strong> Official progress record confirming Letter Grade &lsquo;S&rsquo; (Outstanding / 10.0) in the Machine Learning Practice Project.</figcaption>
+      </div>
+    </div>
+
+    <div class="project-section">
+      <h2>Empirical Performance &amp; Evaluation</h2>
+      <p>
+        On the standardized competitive holdout evaluation:
+      </p>
+      <ul>
+        <li><strong>Classification Accuracy:</strong> The tuned SGDClassifier achieved <strong>81.51% top-1 accuracy</strong> on the unseen test set (<code>SGD815,submission.csv</code>).</li>
+        <li><strong>Discriminative Capability:</strong> An <strong>ROC-AUC of 0.81</strong> verified that the decision boundary cleanly separated positive and negative sentiment across diverse review lengths and genres.</li>
+        <li><strong>Balanced Recall:</strong> Confusion matrix auditing confirmed that the model avoided collapsing into majority-class predictions on divisive, mixed reviews.</li>
+        <li><strong>Academic Distinction:</strong> Awarded Letter Grade <strong>&lsquo;S&rsquo; (10/10)</strong> on the IIT Madras degree portal.</li>
+      </ul>
+    </div>
+
+    <div class="project-actions">
+      <a class="visit" target="_blank" rel="noopener noreferrer" href="https://www.kaggle.com/jjtojpaj">
+        Kaggle Competitions Profile <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a class="visit secondary" target="_blank" rel="noopener noreferrer" href="https://github.com/tojpaj">
+        GitHub Repositories <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+      <a class="visit secondary" target="_blank" rel="noopener noreferrer" href="https://study.iitm.ac.in/ds/">
+        IIT Madras BS Degree <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+<a href="mailto:japjot.singh@alumni.enac.fr" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor" width="26" height="26"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
+<a href="https://www.linkedin.com/in/japjot" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+<a href="https://github.com/tojpaj" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+<a href="https://huggingface.co/tojpaj" aria-label="Hugging Face"><svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zM8.5 9a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm7 0a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zM12 16c-2.3 0-4.3-1.4-5.2-3.5h10.4c-.9 2.1-2.9 3.5-5.2 3.5z"/><circle cx="2.5" cy="12" r="2.5"/><circle cx="21.5" cy="12" r="2.5"/></svg></a>
+<a href="https://www.kaggle.com/jjtojpaj" aria-label="Kaggle"><svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M18.825 23.859c-.022.092-.117.141-.281.141h-3.139c-.187 0-.351-.082-.492-.248l-5.178-6.589-1.448 1.374v5.111c0 .235-.117.352-.351.352H5.505c-.236 0-.354-.117-.354-.352V.353c0-.233.118-.353.354-.353h2.431c.234 0 .351.12.351.353v14.343l6.203-6.272c.165-.165.34-.246.526-.246h3.256c.141 0 .235.04.281.118.046.077.04.168-.012.27l-5.734 5.76 6.012 7.64c.068.082.092.174.072.276z"/></svg></a>
+<span class="sp">Toulouse, France</span>
+</footer>
+
+</main>
+
+<script src="site.js" defer></script>
+</body>
+</html>
