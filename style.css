@@ -520,8 +520,9 @@ matching the visual weight of the original site. */
 .rows-preview{
   display:grid; grid-template-columns:minmax(0, 628px) 340px; justify-content:flex-start; gap:56px; align-items:flex-start; position:relative;
   max-width: 1024px; margin-left: auto; margin-right: auto;
+  padding-bottom: 140px;
 }
-@media (max-width:900px){ .rows-preview{grid-template-columns:1fr} }
+@media (max-width:900px){ .rows-preview{grid-template-columns:1fr; padding-bottom:0} }
 .rows-preview .rows{max-width:none}
 .preview-panel{
   display:flex; flex-direction:column; justify-content:flex-start;

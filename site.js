@@ -322,6 +322,12 @@ function updatePreview(row) {
   if (sub) sub.innerHTML = row.dataset.previewSub || '';
   
   var y = row.getBoundingClientRect().top - wrap.getBoundingClientRect().top + row.offsetHeight / 2;
+  var panelHalf = (panel.offsetHeight || 380) / 2;
+  var maxY = wrap.offsetHeight - panelHalf;
+  var minY = panelHalf;
+  if (maxY > minY) {
+    y = Math.max(minY, Math.min(y, maxY));
+  }
   panel.style.setProperty('--y', y);
   panel.classList.add('show');
 }
