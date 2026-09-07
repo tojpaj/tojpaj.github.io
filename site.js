@@ -146,8 +146,14 @@ sync();
   var cap = document.createElement('div');
   cap.className = 'lightbox-caption';
   
+  var btnClose = document.createElement('button');
+  btnClose.className = 'lightbox-close';
+  btnClose.setAttribute('aria-label', 'Close');
+  btnClose.innerHTML = '<svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+  
   overlay.appendChild(btnPrev);
   overlay.appendChild(btnNext);
+  overlay.appendChild(btnClose);
   overlay.appendChild(cap);
 
   var items = Array.from(document.querySelectorAll('.roll-item, .ws-sub, .ws-item, .preview-panel'));
@@ -158,8 +164,16 @@ sync();
 
   var activeIndex = -1;
 
+  function updateNavButtons() {
+    btnPrev.style.opacity = activeIndex <= 0 ? '0.3' : '1';
+    btnPrev.style.pointerEvents = activeIndex <= 0 ? 'none' : 'auto';
+    btnNext.style.opacity = activeIndex >= items.length - 1 ? '0.3' : '1';
+    btnNext.style.pointerEvents = activeIndex >= items.length - 1 ? 'none' : 'auto';
+  }
+
   function openLightbox(index, isNav) {
     activeIndex = index;
+    updateNavButtons();
     var el = items[index];
     var rect = el.getBoundingClientRect();
     
@@ -177,8 +191,11 @@ sync();
       clone.innerHTML = '';
     }
 
-    var targetW = window.innerWidth * 0.8;
-    var targetH = window.innerHeight * 0.8;
+    var isMobile = window.innerWidth <= 640;
+    var maxW = isMobile ? window.innerWidth * 0.92 : window.innerWidth * 0.8;
+    var maxH = isMobile ? (window.innerHeight - 130) * 0.9 : window.innerHeight * 0.8;
+    var targetW = maxW;
+    var targetH = maxH;
     var aspect = rect.width / rect.height;
     if (targetW / targetH > aspect) targetW = targetH * aspect;
     else targetH = targetW / aspect;
@@ -249,9 +266,31 @@ sync();
   });
 
   overlay.addEventListener('click', closeLightbox);
+  btnClose.addEventListener('click', function(e) { e.stopPropagation(); closeLightbox(); });
   btnPrev.addEventListener('click', function(e) { e.stopPropagation(); if (activeIndex > 0) openLightbox(activeIndex - 1, true); });
   btnNext.addEventListener('click', function(e) { e.stopPropagation(); if (activeIndex < items.length - 1) openLightbox(activeIndex + 1, true); });
   
+  var touchStartX = 0, touchStartY = 0;
+  overlay.addEventListener('touchstart', function(e) {
+    if (e.touches.length === 1) {
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }
+  }, { passive: true });
+
+  overlay.addEventListener('touchend', function(e) {
+    if (e.changedTouches.length === 1) {
+      var dx = e.changedTouches[0].clientX - touchStartX;
+      var dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        if (dx < 0 && activeIndex < items.length - 1) openLightbox(activeIndex + 1, true);
+        else if (dx > 0 && activeIndex > 0) openLightbox(activeIndex - 1, true);
+      } else if (dy > 75 && Math.abs(dy) > Math.abs(dx)) {
+        closeLightbox();
+      }
+    }
+  }, { passive: true });
+
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') closeLightbox();
     if (overlay.classList.contains('show')) {
