@@ -530,7 +530,7 @@ matching the visual weight of the original site. */
   .roll-item{height:192px}
   .roll-cap{opacity:0.85; font-size:11px}
 }
-.roll-overlay{position:absolute; inset:0; background:rgba(0,0,0,0.15); display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity .2s ease; color:white}
+.roll-overlay{position:absolute; inset:0; background:rgba(0,0,0,0.15); display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity .2s ease; color:white; pointer-events:none}
 .roll-overlay svg{width:24px; height:24px; stroke:currentColor; stroke-width:2; fill:none; stroke-linecap:round}
 .roll-item:hover .roll-overlay{opacity:1}
 .roll-cap{font-size:12px; color:var(--muted2); margin-top:8px; white-space:nowrap; opacity:0; transition:opacity .2s ease}

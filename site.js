@@ -92,35 +92,47 @@ sync();
 /* Drag-to-scroll for camera roll strip */
 (function () {
   document.querySelectorAll('.roll').forEach(function (roll) {
-    var startX, scrollStart, dragged;
+    var startX = 0, scrollStart = 0, isDown = false, dragged = false;
 
     roll.addEventListener('pointerdown', function (e) {
       if (e.button !== 0) return;            // left-click only
+      if (e.target && e.target.closest('a, button, figcaption')) return;
+      isDown = true;
       dragged = false;
       startX = e.clientX;
       scrollStart = roll.scrollLeft;
-      roll.classList.add('dragging');
-      roll.setPointerCapture(e.pointerId);
     });
 
-    roll.addEventListener('pointermove', function (e) {
-      if (!roll.classList.contains('dragging')) return;
+    window.addEventListener('pointermove', function (e) {
+      if (!isDown) return;
       var dx = e.clientX - startX;
-      if (Math.abs(dx) > 4) dragged = true;  // threshold before counting as drag
-      roll.scrollLeft = scrollStart - dx;
+      if (!dragged && Math.abs(dx) > 6) {
+        dragged = true;
+        roll.classList.add('dragging');
+      }
+      if (dragged) {
+        roll.scrollLeft = scrollStart - dx;
+      }
     });
 
-    roll.addEventListener('pointerup', function (e) {
+    function endDrag() {
+      if (!isDown) return;
+      isDown = false;
       roll.classList.remove('dragging');
-    });
+      if (dragged) {
+        setTimeout(function () { dragged = false; }, 50);
+      }
+    }
 
-    roll.addEventListener('pointercancel', function () {
-      roll.classList.remove('dragging');
-    });
+    window.addEventListener('pointerup', endDrag);
+    window.addEventListener('pointercancel', endDrag);
 
-    // Suppress click on child links / lightbox triggers after a drag
+    // Suppress click on child links / lightbox triggers after a genuine drag
     roll.addEventListener('click', function (e) {
-      if (dragged) { e.stopPropagation(); e.preventDefault(); dragged = false; }
+      if (dragged) {
+        e.stopPropagation();
+        e.preventDefault();
+      }
     }, true);
   });
 })();
@@ -287,6 +299,18 @@ sync();
       e.stopPropagation();
       openLightbox(idx, false);
     });
+  });
+
+  // Global delegation fallback for zoomable items
+  document.addEventListener('click', function(e) {
+    if (overlay.classList.contains('show')) return;
+    if (e.target && e.target.closest('figcaption, a, button')) return;
+    var targetItem = e.target && e.target.closest && e.target.closest('.roll-item, .ws-sub, .ws-item, .preview-panel, .project-hero-media, .project-figure, .project-hero-image');
+    if (!targetItem) return;
+    var idx = items.indexOf(targetItem);
+    if (idx !== -1) {
+      openLightbox(idx, false);
+    }
   });
 
   overlay.addEventListener('click', closeLightbox);
