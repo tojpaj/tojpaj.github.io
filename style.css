@@ -350,9 +350,14 @@ transition:background-color .2s ease, transform .15s ease-out;
 .project-hero-media{
   display:block; width:100%; max-width:1024px; margin:48px auto 0 auto;
   border-radius:15px; overflow:hidden; box-shadow:0 8px 30px rgba(0,0,0,.06), inset 0 0 0 1px var(--ring);
+  cursor:zoom-in;
 }
 .project-hero-media img{
   display:block; width:100%; height:auto; aspect-ratio:16/9; object-fit:cover;
+  transition:transform .35s ease;
+}
+.project-hero-media:hover img{
+  transform:scale(1.015);
 }
 
 .project-stats{
@@ -383,12 +388,18 @@ transition:background-color .2s ease, transform .15s ease-out;
 @media (max-width:640px){ .project-gallery{grid-template-columns:1fr} }
 .project-figure{
   background:var(--chip); border:1px solid var(--line); border-radius:14px; overflow:hidden;
+  cursor:zoom-in;
 }
 .project-figure img{
   display:block; width:100%; height:auto; aspect-ratio:16/10; object-fit:cover;
+  transition:transform .35s ease;
+}
+.project-figure:hover img{
+  transform:scale(1.015);
 }
 .project-figure figcaption{
   padding:12px 16px; font-size:13.5px; line-height:1.5; color:var(--muted); border-top:1px solid var(--line);
+  cursor:default;
 }
 .project-figure figcaption strong{color:var(--ink); font-weight:500}
 
@@ -457,10 +468,19 @@ transition:background-color .2s ease, transform .15s ease-out;
 .lightbox-close svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 2.2; stroke-linecap: round; }
 .lightbox-caption {
   position: absolute; bottom: 32px; left: 50%; transform: translateX(-50%);
-  color: white; font-size: 14px; opacity: 0; transition: opacity .35s ease;
-  z-index: 202; text-align: center; max-width: calc(100% - 48px);
+  color: #fff; font-size: 14px; opacity: 0; transition: opacity .35s ease;
+  z-index: 202; text-align: center; max-width: min(820px, calc(100% - 48px));
+  background: rgba(0,0,0,0.65); padding: 8px 18px; border-radius: 20px;
+  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+  line-height: 1.45; box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  pointer-events: none;
 }
+.lightbox-caption strong { color: #fff; font-weight: 600; }
 .lightbox-overlay.show .lightbox-caption { opacity: 1; transition-delay: .1s; }
+
+.lightbox-clone:not([class*="g"]) {
+  background: var(--chip);
+}
 
 @media (max-width:640px){
   .lightbox-btn {
