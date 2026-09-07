@@ -513,12 +513,16 @@ matching the visual weight of the original site. */
   .row-main{display:flex; align-items:center; gap:14px}
 }
 
-/* ---------------- About: workspace grid + say-hello closing ---------------- */
-.workspace{display:grid; grid-template-columns:5fr 3fr; grid-template-rows:auto auto auto; gap:12px; max-width:1120px}
-.workspace .ws-full{grid-column:1/-1}
-@media (max-width:767px){ .workspace{grid-template-columns:1fr; gap:10px} }
-.ws-item{display:block; width:100%; border-radius:15px; box-shadow:inset 0 0 0 1px var(--ring); overflow:hidden; background:#1a1a1d}
-.ws-item img{width:100%; height:100%; object-fit:cover; display:block; border-radius:inherit}
+/* ---------------- About: workspace roll + say-hello closing ---------------- */
+.ws-roll{
+  margin: 0; padding: 0 0 18px 0;
+}
+.ws-roll .roll-item{
+  height: 240px;
+}
+@media (max-width: 640px){
+  .ws-roll .roll-item{ height: 180px; }
+}
 
 .sayhello{margin-top:104px}
 .hello-tag{font-size:16px; color:var(--muted); margin-bottom:12px}
