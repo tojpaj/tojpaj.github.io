@@ -92,48 +92,154 @@ sync();
 /* Drag-to-scroll for camera roll strip */
 (function () {
   document.querySelectorAll('.roll').forEach(function (roll) {
-    var startX = 0, scrollStart = 0, isDown = false, dragged = false;
+    // Prevent default HTML5 dragging of images inside .roll
+    roll.querySelectorAll('img').forEach(function (img) {
+      img.draggable = false;
+    });
+    roll.addEventListener('dragstart', function (e) {
+      e.preventDefault();
+    });
+
+    var startX = 0, startY = 0, scrollStart = 0;
+    var isDown = false, dragged = false, suppressClick = false;
+    var lastX = 0, lastTime = 0, vx = 0;
+    var activePointerId = null;
+
+    function getSnapPoints() {
+      var padLeft = parseFloat(getComputedStyle(roll).paddingLeft) || 0;
+      var groups = roll.querySelectorAll('.roll-group');
+      var pts = [];
+      groups.forEach(function (g) {
+        pts.push(Math.max(0, g.offsetLeft - padLeft));
+      });
+      return pts;
+    }
 
     roll.addEventListener('pointerdown', function (e) {
-      if (e.button !== 0) return;            // left-click only
+      // Touch devices use native momentum and CSS scroll snap
+      if (e.pointerType === 'touch') return;
+      if (e.button !== 0) return; // left-click only
       if (e.target && e.target.closest('a, button, figcaption')) return;
+
       isDown = true;
       dragged = false;
+      activePointerId = e.pointerId;
       startX = e.clientX;
+      startY = e.clientY;
+      lastX = e.clientX;
+      lastTime = Date.now();
+      vx = 0;
       scrollStart = roll.scrollLeft;
     });
 
     window.addEventListener('pointermove', function (e) {
       if (!isDown) return;
       var dx = e.clientX - startX;
-      if (!dragged && Math.abs(dx) > 6) {
-        dragged = true;
-        roll.classList.add('dragging');
+      var dy = e.clientY - startY;
+
+      if (!dragged) {
+        // Disambiguate click jitter from intentional drag
+        if (Math.hypot(dx, dy) > 8) {
+          if (Math.abs(dx) > Math.abs(dy)) {
+            dragged = true;
+            roll.classList.add('dragging');
+            roll.style.scrollSnapType = 'none';
+            try { roll.setPointerCapture(activePointerId); } catch (err) {}
+          } else {
+            isDown = false; // vertical page scroll, cancel horizontal strip drag
+            return;
+          }
+        }
       }
+
       if (dragged) {
         roll.scrollLeft = scrollStart - dx;
+        var now = Date.now();
+        var dt = now - lastTime;
+        if (dt > 10) {
+          vx = (e.clientX - lastX) / dt;
+          lastX = e.clientX;
+          lastTime = now;
+        }
       }
     });
 
     function endDrag() {
       if (!isDown) return;
       isDown = false;
-      roll.classList.remove('dragging');
+
       if (dragged) {
-        setTimeout(function () { dragged = false; }, 50);
+        suppressClick = true;
+        roll.classList.remove('dragging');
+        if (activePointerId !== null) {
+          try { roll.releasePointerCapture(activePointerId); } catch (err) {}
+        }
+
+        var pts = getSnapPoints();
+        var dx = lastX - startX;
+        var projected = roll.scrollLeft - (vx * 200);
+
+        var closest = pts[0];
+        var minDiff = Math.abs(projected - closest);
+        var closestIdx = 0;
+        for (var i = 1; i < pts.length; i++) {
+          var diff = Math.abs(projected - pts[i]);
+          if (diff < minDiff) {
+            minDiff = diff;
+            closest = pts[i];
+            closestIdx = i;
+          }
+        }
+
+        var startIdx = 0;
+        var minStartDiff = Math.abs(scrollStart - pts[0]);
+        for (var j = 1; j < pts.length; j++) {
+          var d = Math.abs(scrollStart - pts[j]);
+          if (d < minStartDiff) {
+            minStartDiff = d;
+            startIdx = j;
+          }
+        }
+
+        // Directional assist: ensure intentional drag of >40px advances at least 1 card
+        if (dx < -40 && closestIdx <= startIdx && startIdx < pts.length - 1) {
+          closest = pts[startIdx + 1];
+        } else if (dx > 40 && closestIdx >= startIdx && startIdx > 0) {
+          closest = pts[startIdx - 1];
+        }
+
+        roll.scrollTo({ left: closest, behavior: 'smooth' });
+
+        setTimeout(function () {
+          roll.style.scrollSnapType = '';
+        }, 350);
+
+        setTimeout(function () {
+          suppressClick = false;
+          dragged = false;
+        }, 120);
       }
+      activePointerId = null;
     }
 
     window.addEventListener('pointerup', endDrag);
     window.addEventListener('pointercancel', endDrag);
 
-    // Suppress click on child links / lightbox triggers after a genuine drag
+    // Suppress click on child items / lightbox triggers after a genuine drag
     roll.addEventListener('click', function (e) {
-      if (dragged) {
+      if (suppressClick) {
         e.stopPropagation();
         e.preventDefault();
       }
     }, true);
+
+    // Mouse wheel horizontal scroll on .roll
+    roll.addEventListener('wheel', function (e) {
+      if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        e.preventDefault();
+        roll.scrollBy({ left: e.deltaY * 1.3, behavior: 'auto' });
+      }
+    }, { passive: false });
   });
 })();
 
@@ -313,31 +419,45 @@ sync();
     }
   });
 
-  overlay.addEventListener('click', closeLightbox);
+  var overlayStartX = 0, overlayStartY = 0, overlayIsDown = false, overlayDragged = false;
+  overlay.addEventListener('pointerdown', function(e) {
+    if (e.button !== 0 && e.pointerType === 'mouse') return;
+    if (e.target && e.target.closest('button, .lightbox-caption, a')) return;
+    overlayIsDown = true;
+    overlayDragged = false;
+    overlayStartX = e.clientX;
+    overlayStartY = e.clientY;
+  });
+
+  overlay.addEventListener('pointerup', function(e) {
+    if (!overlayIsDown) return;
+    overlayIsDown = false;
+    var dx = e.clientX - overlayStartX;
+    var dy = e.clientY - overlayStartY;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+      overlayDragged = true;
+      if (dx < 0 && activeIndex < items.length - 1) openLightbox(activeIndex + 1, true);
+      else if (dx > 0 && activeIndex > 0) openLightbox(activeIndex - 1, true);
+    } else if (dy > 75 && Math.abs(dy) > Math.abs(dx)) {
+      overlayDragged = true;
+      closeLightbox();
+    }
+  });
+
+  overlay.addEventListener('pointercancel', function() {
+    overlayIsDown = false;
+  });
+
+  overlay.addEventListener('click', function(e) {
+    if (overlayDragged) {
+      overlayDragged = false;
+      return;
+    }
+    closeLightbox();
+  });
   btnClose.addEventListener('click', function(e) { e.stopPropagation(); closeLightbox(); });
   btnPrev.addEventListener('click', function(e) { e.stopPropagation(); if (activeIndex > 0) openLightbox(activeIndex - 1, true); });
   btnNext.addEventListener('click', function(e) { e.stopPropagation(); if (activeIndex < items.length - 1) openLightbox(activeIndex + 1, true); });
-  
-  var touchStartX = 0, touchStartY = 0;
-  overlay.addEventListener('touchstart', function(e) {
-    if (e.touches.length === 1) {
-      touchStartX = e.touches[0].clientX;
-      touchStartY = e.touches[0].clientY;
-    }
-  }, { passive: true });
-
-  overlay.addEventListener('touchend', function(e) {
-    if (e.changedTouches.length === 1) {
-      var dx = e.changedTouches[0].clientX - touchStartX;
-      var dy = e.changedTouches[0].clientY - touchStartY;
-      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
-        if (dx < 0 && activeIndex < items.length - 1) openLightbox(activeIndex + 1, true);
-        else if (dx > 0 && activeIndex > 0) openLightbox(activeIndex - 1, true);
-      } else if (dy > 75 && Math.abs(dy) > Math.abs(dx)) {
-        closeLightbox();
-      }
-    }
-  }, { passive: true });
 
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape') closeLightbox();

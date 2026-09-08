@@ -526,6 +526,7 @@ matching the visual weight of the original site. */
 .roll::-webkit-scrollbar{display:none}
 .roll-group{display:flex; flex-direction:column; flex:0 0 auto; scroll-snap-align:start}
 .roll-item{height:256px; width:auto; border-radius:12px; box-shadow:inset 0 0 0 1px var(--ring); position:relative; overflow:hidden}
+.roll-item img{-webkit-user-drag:none; user-drag:none; user-select:none; -webkit-user-select:none}
 @media (max-width:640px){
   .roll-item{height:192px}
   .roll-cap{opacity:0.85; font-size:11px}
