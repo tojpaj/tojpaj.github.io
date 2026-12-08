@@ -107,10 +107,11 @@ sync();
 
     function getSnapPoints() {
       var padLeft = parseFloat(getComputedStyle(roll).paddingLeft) || 0;
+      var rollLeft = roll.getBoundingClientRect().left;
       var groups = roll.querySelectorAll('.roll-group');
       var pts = [];
       groups.forEach(function (g) {
-        pts.push(Math.max(0, g.offsetLeft - padLeft));
+        pts.push(Math.max(0, Math.round(g.getBoundingClientRect().left - rollLeft + roll.scrollLeft - padLeft)));
       });
       return pts;
     }
